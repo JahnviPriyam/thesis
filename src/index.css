@@ -1,0 +1,457 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────
+   DESIGN SYSTEM
+   IBM × Linear × Apple × AltUni Labs
+   ───────────────────────────────────────────────────── */
+
+:root {
+  /* Backgrounds */
+  --bg-0: #050505;
+  --bg-1: #080808;
+  --bg-2: #0d0d0d;
+  --bg-3: #111111;
+  --bg-card: #0a0a0a;
+
+  /* Text */
+  --text-100: #ffffff;
+  --text-80: rgba(255,255,255,0.80);
+  --text-50: rgba(255,255,255,0.50);
+  --text-30: rgba(255,255,255,0.30);
+  --text-15: rgba(255,255,255,0.15);
+  --text-08: rgba(255,255,255,0.08);
+
+  /* Borders */
+  --border-5:  rgba(255,255,255,0.05);
+  --border-8:  rgba(255,255,255,0.08);
+  --border-12: rgba(255,255,255,0.12);
+
+  /* Accent — elegant violet */
+  --accent:       #7c3aed;
+  --accent-light: #9d6af0;
+  --accent-dim:   rgba(124,58,237,0.36);
+  --accent-soft:  rgba(124,58,237,0.06);
+  --accent-glow:  rgba(124,58,237,0.18);
+
+  /* Typography */
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SF Mono', 'Fira Code', monospace;
+}
+
+/* ─── Reset ─── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg-0);
+  color: var(--text-100);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 1px; }
+::-webkit-scrollbar-track { background: var(--bg-0); }
+::-webkit-scrollbar-thumb { background: #1a1a1a; }
+::selection { background: rgba(124,58,237,0.18); color: white; }
+
+/* ─── Noise grain overlay ─── */
+.noise-overlay {
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 9999;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 192px 192px;
+}
+
+/* ─── Navbar ─── */
+.glass-nav {
+  background: rgba(5,5,5,0.60);
+  backdrop-filter: blur(32px) saturate(140%);
+  -webkit-backdrop-filter: blur(32px) saturate(140%);
+}
+
+/* ─── Hero ─── */
+.hero-section {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ─── Background canvas ─── */
+canvas.bg-canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+
+/* ─── Typography — IBM editorial ─── */
+.t-label {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-30);
+}
+
+.t-h1 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  color: var(--text-100);
+}
+
+.t-body {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  letter-spacing: 0.005em;
+  line-height: 1.75;
+  color: var(--text-30);
+}
+
+.t-mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+
+.t-accent-italic {
+  font-style: italic;
+  color: var(--accent-dim);
+  font-weight: 700;
+}
+
+/* ─── Label pill ─── */
+.label-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border: 1px solid var(--border-5);
+  border-radius: 3px;
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-30);
+  background: transparent;
+}
+
+.label-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: labelPulse 2.8s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+/* ─── Intelligence Core ─── */
+.intelligence-core {
+  position: relative; flex-shrink: 0;
+}
+
+/* ─── Orb ring rotations ─── */
+.orb-ring-cw  { animation: orbCW  38s linear infinite; transform-origin: center; }
+.orb-ring-ccw { animation: orbCCW 26s linear infinite; transform-origin: center; }
+.orb-ring-cw2 { animation: orbCW  20s linear infinite; transform-origin: center; }
+
+/* ─── Hands ─── */
+.robot-hand {
+  animation: robotFloat 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.human-hand {
+  animation: humanFloat 19s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* ─── Search bar ─── */
+.search-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+}
+
+.search-input {
+  width: 100%;
+  background: rgba(255,255,255,0.022);
+  border: 1px solid var(--border-8);
+  border-radius: 6px;
+  padding: 15px 150px 15px 44px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--text-100);
+  outline: none;
+  letter-spacing: 0.01em;
+  transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.search-input::placeholder {
+  color: var(--text-15);
+}
+
+.search-input:focus {
+  border-color: rgba(124,58,237,0.22);
+  background: rgba(255,255,255,0.030);
+  box-shadow: 0 0 0 1px rgba(124,58,237,0.06);
+}
+
+.search-btn {
+  position: absolute;
+  right: 6px; top: 50%;
+  transform: translateY(-50%);
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 9px 20px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.search-btn:hover {
+  background: var(--accent-light);
+  box-shadow: 0 2px 10px rgba(124,58,237,0.15);
+  transform: translateY(-50%) translateY(-1px);
+}
+
+/* ─── Market Pulse widget ─── */
+.market-pulse {
+  border: 1px solid var(--border-5);
+  border-radius: 6px;
+  background: rgba(255,255,255,0.015);
+  backdrop-filter: blur(20px);
+  padding: 16px 18px;
+  min-width: 200px;
+}
+
+/* ─── Stat items ─── */
+.stat-row {
+  display: flex;
+  gap: 0;
+}
+.stat-item {
+  border-left: 1px solid var(--border-5);
+  padding-left: 20px;
+  padding-right: 24px;
+}
+
+/* ─── Dashboard cards ─── */
+.dash-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-5);
+  border-radius: 6px;
+  transition: border-color 0.3s ease, background 0.3s ease;
+  overflow: hidden;
+}
+.dash-card:hover {
+  border-color: var(--border-8);
+  background: var(--bg-2);
+}
+
+/* ─── Floating elements ─── */
+.float-a { animation: floatA 24s ease-in-out infinite; }
+.float-b { animation: floatB 29s ease-in-out infinite; }
+.float-c { animation: floatC 21s ease-in-out infinite; }
+.float-d { animation: floatD 33s ease-in-out infinite; }
+.float-e { animation: floatE 27s ease-in-out infinite; }
+.float-f { animation: floatF 36s ease-in-out infinite; }
+.float-g { animation: floatG 31s ease-in-out infinite; }
+.float-h { animation: floatH 40s ease-in-out infinite; }
+
+/* ─── Scroll indicator ─── */
+.scroll-cue { animation: scrollFade 3.8s ease-in-out infinite; }
+
+/* ─── Micro-interactions ─── */
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border-8);
+  color: var(--text-50);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-ghost:hover {
+  border-color: var(--border-12);
+  color: var(--text-80);
+  background: rgba(255,255,255,0.03);
+}
+
+/* ─── Chip (example searches) ─── */
+.chip {
+  padding: 3px 10px;
+  border: 1px solid var(--border-5);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-15);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.chip:hover {
+  border-color: rgba(124,58,237,0.20);
+  color: var(--text-50);
+}
+
+/* ─── Divider ─── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border-5);
+}
+
+/* ─────────────────────────────────────────────────────
+   KEYFRAMES
+   ───────────────────────────────────────────────────── */
+
+@keyframes labelPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.3; transform: scale(0.6); }
+}
+
+@keyframes robotFloat {
+  0%, 100% { transform: translateY(0px)  translateX(0px)  rotate(0deg); }
+  32%       { transform: translateY(-10px) translateX(6px) rotate(0.4deg); }
+  68%       { transform: translateY(7px)   translateX(-4px) rotate(-0.3deg); }
+}
+
+@keyframes humanFloat {
+  0%, 100% { transform: translateY(0px)  translateX(0px)  rotate(0deg); }
+  38%       { transform: translateY(-8px)  translateX(-5px) rotate(-0.35deg); }
+  74%       { transform: translateY(9px)   translateX(5px)  rotate(0.28deg); }
+}
+
+@keyframes corePulse {
+  0%, 100% { transform: scale(1);    opacity: 0.7; }
+  50%       { transform: scale(1.04); opacity: 1;   }
+}
+
+@keyframes innerGlow {
+  0%   { opacity: 0.4; }
+  100% { opacity: 0.9; }
+}
+
+@keyframes orbCW {
+  from { transform: rotate(0deg);   }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes orbCCW {
+  from { transform: rotate(0deg);    }
+  to   { transform: rotate(-360deg); }
+}
+
+@keyframes floatA {
+  0%, 100% { transform: translate(0,0)   rotate(0deg);  }
+  33%       { transform: translate(10px,-14px) rotate(2deg);  }
+  66%       { transform: translate(-6px, 8px)  rotate(-1deg); }
+}
+@keyframes floatB {
+  0%, 100% { transform: translate(0,0);         }
+  28%       { transform: translate(-12px, 10px); }
+  72%       { transform: translate(8px, -12px);  }
+}
+@keyframes floatC {
+  0%, 100% { transform: translate(0,0);    }
+  50%       { transform: translate(14px, 14px); }
+}
+@keyframes floatD {
+  0%, 100% { transform: translate(0,0)    rotate(0deg);  }
+  42%       { transform: translate(-10px,-10px) rotate(3deg);  }
+  72%       { transform: translate(5px, 12px)   rotate(-2deg); }
+}
+@keyframes floatE {
+  0%, 100% { transform: translate(0,0);     }
+  60%       { transform: translate(-8px,-16px); }
+}
+@keyframes floatF {
+  0%, 100% { transform: translate(0,0)   rotate(0deg); }
+  52%       { transform: translate(12px,-10px) rotate(-3deg); }
+}
+@keyframes floatG {
+  0%, 100% { transform: translate(0,0)  scale(1);    }
+  46%       { transform: translate(-14px,12px) scale(1.05); }
+}
+@keyframes floatH {
+  0%, 100% { transform: translate(0,0)   rotate(0deg); }
+  32%       { transform: translate(8px, 14px) rotate(2deg); }
+  70%       { transform: translate(-10px,-5px) rotate(-1deg); }
+}
+
+@keyframes scrollFade {
+  0%, 100% { opacity: 0.22; transform: translateY(0);  }
+  50%       { opacity: 0.55; transform: translateY(7px); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes dashReveal {
+  from { opacity: 0; transform: translateY(36px) scale(0.99); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+@keyframes barFill {
+  from { width: 0; }
+}
+
+@keyframes signalLost {
+  0%   { opacity: 1; transform: scale(1); }
+  50%  { opacity: 0.3; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* ─── Net line in background ─── */
+.net-line {
+  stroke: rgba(124,58,237,0.055);
+  stroke-width: 0.35;
+}
+
+
+ @ k e y f r a m e s   s t r e a m I n   { 
+     0 %   {   t r a n s f o r m :   t r a n s l a t e ( - 1 2 0 p x ,   0 )   s c a l e ( 0 . 4 ) ;   o p a c i t y :   0 ;   } 
+     2 0 %   {   o p a c i t y :   0 . 7 ;   } 
+     8 0 %   {   o p a c i t y :   0 . 7 ;   } 
+     1 0 0 %   {   t r a n s f o r m :   t r a n s l a t e ( 0 p x ,   0 )   s c a l e ( 0 . 7 ) ;   o p a c i t y :   0 ;   } 
+ } 
+ @ k e y f r a m e s   s t r e a m O u t   { 
+     0 %   {   t r a n s f o r m :   t r a n s l a t e ( 0 p x ,   0 )   s c a l e ( 0 . 7 ) ;   o p a c i t y :   0 ;   } 
+     2 0 %   {   o p a c i t y :   0 . 7 ;   } 
+     8 0 %   {   o p a c i t y :   0 . 7 ;   } 
+     1 0 0 %   {   t r a n s f o r m :   t r a n s l a t e ( 1 2 0 p x ,   0 )   s c a l e ( 1 ) ;   o p a c i t y :   0 ;   } 
+ } 
+  
+ 
+ @ k e y f r a m e s   b a r R i s e   { 
+     0 %   {   t r a n s f o r m :   s c a l e Y ( 0 ) ;   } 
+     1 0 0 %   {   t r a n s f o r m :   s c a l e Y ( 1 ) ;   } 
+ } 
+  
+ 
