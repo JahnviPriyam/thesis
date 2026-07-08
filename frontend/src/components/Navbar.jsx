@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 
-const NAV_LINKS = ['Research', 'Watchlist', 'Markets', 'How it works', 'Pricing'];
+const NAV_LINKS = ['Research', 'Watchlist', 'Markets', 'How it works'];
 
-export default function Navbar() {
+export default function Navbar({ activeTab, onNavigate }) {
   const [scrolled, setScrolled] = useState(false);
   const [hovered, setHovered] = useState(null);
 
@@ -59,25 +59,43 @@ export default function Navbar() {
         </div>
 
         {/* Nav links */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '32px' }}>
-          {NAV_LINKS.map(link => (
+        <div style={{ display: 'flex', alignItems: 'center', gap: '40px', position: 'relative' }}>
+          {NAV_LINKS.map(link => {
+            const isActive = activeTab === link;
+            const isHovered = hovered === link;
+            return (
             <a
               key={link}
               href="#"
+              onClick={(e) => { e.preventDefault(); onNavigate && onNavigate(link); }}
               onMouseEnter={() => setHovered(link)}
               onMouseLeave={() => setHovered(null)}
               style={{
+                position: 'relative',
                 fontFamily: 'IBM Plex Sans, sans-serif',
-                fontSize: '13px', fontWeight: 400,
+                fontSize: '13px', fontWeight: 500,
                 letterSpacing: '0.01em',
-                color: hovered === link ? 'rgba(255,255,255,0.75)' : 'rgba(255,255,255,0.32)',
+                color: isActive ? 'white' : 'rgba(255,255,255,0.65)',
+                opacity: (hovered && !isHovered && !isActive) ? 0.4 : 1,
                 textDecoration: 'none',
-                transition: 'color 0.2s ease',
+                padding: '4px 0',
+                transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
               }}
             >
               {link}
+              {/* Purple Indicator */}
+              <span style={{
+                position: 'absolute', bottom: -4, left: '50%', transform: 'translateX(-50%)',
+                width: (isActive || isHovered) ? '100%' : '0%',
+                height: '2px', borderRadius: '2px',
+                background: 'var(--accent)',
+                opacity: isActive ? 1 : (isHovered ? 0.6 : 0),
+                boxShadow: (isActive || isHovered) ? '0 0 8px rgba(124,58,237,0.8)' : 'none',
+                transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+              }} />
             </a>
-          ))}
+            );
+          })}
         </div>
 
         {/* CTA */}

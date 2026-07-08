@@ -3,7 +3,7 @@
 // data nodes, signal waves, tiny financial graph fragments
 import { useRef, useEffect, useState } from 'react';
 
-export default function IntelligenceCore({ size = 300, analyzeHover = false, isTyping = false, isAnalyzing = false, analyzePhase = 'idle' }) {
+export default function IntelligenceCore({ size = 300, analyzeHover = false, isTyping = false, isAnalyzing = false, analyzePhase = 'idle', transitionPhase = 'idle' }) {
   const [pulse, setPulse] = useState(false);
 
   useEffect(() => {
@@ -13,6 +13,10 @@ export default function IntelligenceCore({ size = 300, analyzeHover = false, isT
       return () => clearTimeout(t);
     }
   }, [analyzeHover]);
+
+  const isActive = isTyping || analyzePhase !== 'idle';
+  const isOutput = analyzePhase === 'output';
+  const isFocus = transitionPhase === 'focus' || transitionPhase === 'expand';
 
   // Deterministic network graph inside orb
   const network = [
@@ -77,21 +81,21 @@ export default function IntelligenceCore({ size = 300, analyzeHover = false, isT
       {/* Atmospheric glow layers */}
       <div style={{
         position: 'absolute', inset: '-80px', borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(124,58,237,0.04) 0%, transparent 60%)',
+        background: 'radial-gradient(circle, rgba(124,58,237,0.1) 0%, transparent 60%)',
         animation: `corePulse ${isAnalyzing ? '0.4s' : isTyping ? '0.8s' : analyzeHover ? '2s' : '9s'} ease-in-out infinite`,
         transition: 'animation-duration 0.5s ease',
         pointerEvents: 'none',
       }} />
       <div style={{
         position: 'absolute', inset: '-30px', borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(124,58,237,0.06) 0%, transparent 62%)',
+        background: 'radial-gradient(circle, rgba(124,58,237,0.15) 0%, transparent 62%)',
         animation: `corePulse ${isAnalyzing ? '0.3s' : isTyping ? '0.5s' : analyzeHover ? '1.5s' : '6s'} ease-in-out infinite 1.5s`,
         transition: 'animation-duration 0.5s ease',
         pointerEvents: 'none',
       }} />
       <div style={{
         position: 'absolute', inset: '-8px', borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(170,100,255,0.20) 0%, transparent 58%)',
+        background: 'radial-gradient(circle, rgba(170,100,255,0.40) 0%, transparent 58%)',
         animation: `innerGlow ${isAnalyzing ? '0.5s' : isTyping ? '1s' : '4.5s'} ease-in-out infinite alternate`,
         transition: 'animation-duration 0.5s ease',
         pointerEvents: 'none',
@@ -145,12 +149,12 @@ export default function IntelligenceCore({ size = 300, analyzeHover = false, isT
               key={`base-${i}`}
               x1={n[a].cx} y1={n[a].cy}
               x2={n[b].cx} y2={n[b].cy}
-              stroke="rgba(170,100,255,0.15)"
-              strokeWidth="0.35"
+              stroke="rgba(170,100,255,0.4)"
+              strokeWidth="0.6"
             >
               <animate
                 attributeName="opacity"
-                values="0.12;0.65;0.12"
+                values="0.2;0.85;0.2"
                 dur={`${5 + (i % 6)}s`}
                 begin={`${(i * 0.38) % 5}s`}
                 repeatCount="indefinite"
@@ -163,10 +167,10 @@ export default function IntelligenceCore({ size = 300, analyzeHover = false, isT
               key={`packet-${i}`}
               x1={n[a].cx} y1={n[a].cy}
               x2={n[b].cx} y2={n[b].cy}
-              stroke="rgba(255,255,255,0.7)"
-              strokeWidth="0.6"
+              stroke="rgba(255,255,255,0.95)"
+              strokeWidth="0.8"
               strokeDasharray="1 15"
-              opacity={isAnalyzing ? 1 : 0.2}
+              opacity={isAnalyzing ? 1 : 0.6}
             >
               <animate
                 attributeName="stroke-dashoffset"
@@ -203,15 +207,16 @@ export default function IntelligenceCore({ size = 300, analyzeHover = false, isT
         </g>
 
         {/* Tiny financial bar graph (orbiting, bottom-right of orb) */}
-        <g clipPath={`url(#oc-${size})`} opacity={isAnalyzing ? "0.8" : "0.35"}>
+        {/* Floating Candlesticks representing market data processing */}
+        <g opacity={isFocus ? 1 : 0.85} style={{ transition: 'all 1s cubic-bezier(0.8, 0, 0.2, 1)', transform: transitionPhase === 'expand' ? 'scaleY(8)' : 'scaleY(1)', transformOrigin: 'center' }}>
           <g transform="translate(58, 65)">
             {[3,5,4,7,6,8,5].map((h, i) => (
               <rect key={i}
                 x={i * 3} y={9 - h} width="2" height={h}
-                fill="rgba(124,58,237,0.6)"
+                fill="rgba(124,58,237,0.9)"
                 rx="0.5"
               >
-                <animate attributeName="opacity" values="0.2;0.8;0.2"
+                <animate attributeName="opacity" values="0.4;1;0.4"
                   dur={`${isAnalyzing ? 0.4 : 2 + i * 0.3}s`} begin={`${i * 0.15}s`} repeatCount="indefinite" />
                 {isAnalyzing && (
                   <animate attributeName="height" values={`${h};${h*2};${h}`} dur={`${0.4 + i*0.1}s`} repeatCount="indefinite" />
@@ -222,7 +227,7 @@ export default function IntelligenceCore({ size = 300, analyzeHover = false, isT
         </g>
 
         {/* Transient inner candlesticks (appear when typing/analyzing) */}
-        <g clipPath={`url(#oc-${size})`} opacity={(isTyping || isAnalyzing) ? 0.6 : 0.05} style={{ transition: 'opacity 0.5s' }}>
+        <g clipPath={`url(#oc-${size})`} opacity={isFocus ? 1 : ((isTyping || isAnalyzing) ? 0.8 : 0.2)} style={{ transition: 'all 1s cubic-bezier(0.8, 0, 0.2, 1)', transform: transitionPhase === 'expand' ? 'scaleY(12)' : 'scaleY(1)', transformOrigin: 'center' }}>
           <g transform="translate(30, 45)">
             {[
               {x:0, h:5, y:0, w:9, wy:-2},
@@ -230,28 +235,28 @@ export default function IntelligenceCore({ size = 300, analyzeHover = false, isT
               {x:8, h:6, y:-1, w:10, wy:-3}
             ].map((c, i) => (
               <g key={i}>
-                <line x1={c.x+1} y1={c.wy} x2={c.x+1} y2={c.wy+c.w} stroke="rgba(120,220,120,0.6)" strokeWidth="0.4" />
-                <rect x={c.x} y={c.y} width="2" height={c.h} fill="rgba(120,220,120,0.5)" rx="0.5" />
-                <animate attributeName="opacity" values="0.1;1;0.1" dur={`${isAnalyzing ? 0.5 : 1.5}s`} begin={`${i*0.2}s`} repeatCount="indefinite" />
+                <line x1={c.x+1} y1={c.wy} x2={c.x+1} y2={c.wy+c.w} stroke="rgba(120,220,120,0.8)" strokeWidth="0.8" />
+                <rect x={c.x} y={c.y} width="2" height={c.h} fill="rgba(120,220,120,0.8)" rx="0.5" />
+                <animate attributeName="opacity" values="0.2;1;0.2" dur={`${isAnalyzing ? 0.5 : 1.5}s`} begin={`${i*0.2}s`} repeatCount="indefinite" />
               </g>
             ))}
           </g>
         </g>
 
         {/* Tiny line graph fragment (top-left of orb) */}
-        <g clipPath={`url(#oc-${size})`} opacity={isAnalyzing ? "0.7" : "0.30"}>
+        <g clipPath={`url(#oc-${size})`} opacity={isFocus ? 1 : (isAnalyzing ? "0.9" : "0.6")} style={{ transition: 'opacity 1s ease' }}>
           <polyline
             points="12,28 16,24 20,26 24,20 28,22 32,18"
-            stroke="rgba(200,200,200,0.55)"
-            strokeWidth="0.6"
+            stroke="rgba(200,200,200,0.9)"
+            strokeWidth="1.2"
             fill="none"
             strokeLinecap="round"
           >
-            <animate attributeName="opacity" values="0.15;0.75;0.15" dur={`${isAnalyzing ? 0.5 : 5}s`} repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0.3;1;0.3" dur={`${isAnalyzing ? 0.5 : 5}s`} repeatCount="indefinite" />
           </polyline>
           {[12,16,20,24,28,32].map((x, i) => {
             const ys = [28,24,26,20,22,18];
-            return <circle key={i} cx={x} cy={ys[i]} r="0.8" fill="rgba(200,200,200,0.50)" />;
+            return <circle key={i} cx={x} cy={ys[i]} r="1.2" fill="rgba(200,200,200,0.9)" />;
           })}
         </g>
 
@@ -278,10 +283,10 @@ export default function IntelligenceCore({ size = 300, analyzeHover = false, isT
         {[0,1,2,3].map(i => {
           const dur = [12, 18, 15, 22][i];
           const r   = [42, 36, 30, 24][i];
-          const sz  = [0.9, 0.7, 0.8, 0.6][i];
+          const sz  = [1.3, 1.0, 1.2, 0.9][i];
           return (
             <circle key={i} cx={50 + r} cy="50" r={sz}
-              fill="rgba(180,110,255,0.7)"
+              fill="rgba(200,140,255,0.95)"
               filter={`url(#${glowId})`}
             >
               <animateTransform
@@ -292,7 +297,7 @@ export default function IntelligenceCore({ size = 300, analyzeHover = false, isT
                 dur={`${dur}s`}
                 repeatCount="indefinite"
               />
-              <animate attributeName="opacity" values="0.4;0.9;0.4" dur={`${3 + i}s`} repeatCount="indefinite" />
+              <animate attributeName="opacity" values="0.6;1;0.6" dur={`${3 + i}s`} repeatCount="indefinite" />
             </circle>
           );
         })}
