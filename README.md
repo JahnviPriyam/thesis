@@ -76,29 +76,15 @@ Because this platform uses a separate React frontend and Node.js backend, you wi
 6. Click **Create Web Service**. 
 7. Wait 3-5 minutes for it to deploy. Once it says "Live", **copy the URL they give you** (it will look something like `https://thesis-api.onrender.com`).
 
-### Step 2: Connect the Frontend to the Live Backend
-1. Open the file `frontend/src/components/HeroSection.jsx` in your code editor.
-2. Find the fetch request around line 198:
-   ```javascript
-   const response = await fetch('http://localhost:3001/api/analyze', { ... })
-   ```
-3. Change `http://localhost:3001` to your new live Render URL. Example:
-   ```javascript
-   const response = await fetch('https://thesis-api.onrender.com/api/analyze', { ... })
-   ```
-4. Commit and push this single line change to GitHub:
-   ```bash
-   git add .
-   git commit -m "Update API URL for production"
-   git push origin main
-   ```
-
-### Step 3: Deploy the Frontend (The UI) on Vercel
+### Step 2: Deploy the Frontend (The UI) on Vercel
 1. Go to [Vercel.com](https://vercel.com/) and sign in with GitHub.
 2. Click **Add New Project** and select your GitHub repository.
 3. In the configuration, edit the **Root Directory** and type `frontend`.
-4. Leave everything else as default and click **Deploy**.
-5. Once it finishes building, Vercel will give you a live URL to access the platform!
+4. Expand the **Environment Variables** section and add:
+   - **Name:** `VITE_API_URL`
+   - **Value:** `https://thesis-6onz.onrender.com` (or your new live Render URL)
+5. Leave everything else as default and click **Deploy**.
+6. Vercel will automatically inject the API URL during the build process, and your deployed frontend will successfully communicate with your Render backend!
 
 ## License
 MIT
