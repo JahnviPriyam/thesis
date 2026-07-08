@@ -69,7 +69,7 @@ export default function BackgroundCanvas() {
         const a = s.base * (0.35 + 0.65 * Math.sin(s.phase));
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255,255,255,${a})`;
+        ctx.fillStyle = `rgba(var(--text-rgb),${a})`;
         ctx.fill();
       });
 
@@ -109,7 +109,7 @@ export default function BackgroundCanvas() {
         const a = p.base * (0.45 + 0.55 * Math.sin(p.phase));
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255,255,255,${a})`;
+        ctx.fillStyle = `rgba(var(--text-rgb),${a})`;
         ctx.fill();
       });
 

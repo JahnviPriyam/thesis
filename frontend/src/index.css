@@ -15,16 +15,16 @@
 
   /* Text */
   --text-100: #ffffff;
-  --text-80: rgba(255,255,255,0.80);
-  --text-50: rgba(255,255,255,0.50);
-  --text-30: rgba(255,255,255,0.30);
-  --text-15: rgba(255,255,255,0.15);
-  --text-08: rgba(255,255,255,0.08);
+  --text-80: rgba(var(--text-rgb),0.80);
+  --text-50: rgba(var(--text-rgb),0.50);
+  --text-30: rgba(var(--text-rgb),0.30);
+  --text-15: rgba(var(--text-rgb),0.15);
+  --text-08: rgba(var(--text-rgb),0.08);
 
   /* Borders */
-  --border-5:  rgba(255,255,255,0.05);
-  --border-8:  rgba(255,255,255,0.08);
-  --border-12: rgba(255,255,255,0.12);
+  --border-5:  rgba(var(--text-rgb),0.05);
+  --border-8:  rgba(var(--text-rgb),0.08);
+  --border-12: rgba(var(--text-rgb),0.12);
 
   /* Accent — elegant violet */
   --accent:       #7c3aed;
@@ -36,6 +36,35 @@
   /* Typography */
   --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'IBM Plex Mono', 'SF Mono', 'Fira Code', monospace;
+  
+  /* RGB Bases for inline styles */
+  --text-rgb: 255, 255, 255;
+  --bg-rgb: 5, 5, 5;
+  --bg-card-rgb: 10, 10, 10;
+  --accent-rgb: 124, 58, 237;
+}
+
+[data-theme="light"] {
+  --bg-0: #f5f5f7;
+  --bg-1: #ffffff;
+  --bg-2: #eeeeee;
+  --bg-3: #dddddd;
+  --bg-card: #ffffff;
+
+  --text-100: #000000;
+  --text-80: rgba(0,0,0,0.80);
+  --text-50: rgba(0,0,0,0.50);
+  --text-30: rgba(0,0,0,0.30);
+  --text-15: rgba(0,0,0,0.15);
+  --text-08: rgba(0,0,0,0.08);
+
+  --border-5:  rgba(0,0,0,0.05);
+  --border-8:  rgba(0,0,0,0.08);
+  --border-12: rgba(0,0,0,0.12);
+
+  --text-rgb: 0, 0, 0;
+  --bg-rgb: 245, 245, 247;
+  --bg-card-rgb: 255, 255, 255;
 }
 
 /* ─── Reset ─── */
@@ -48,6 +77,7 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 /* ─── Scrollbar ─── */
@@ -66,6 +96,11 @@ body {
   background-size: 192px 192px;
 }
 
+[data-theme="light"] .noise-overlay {
+  opacity: 0.12;
+  mix-blend-mode: multiply;
+}
+
 /* ─── Aurora Background ─── */
 .aurora-bg {
   position: absolute; inset: 0;
@@ -78,12 +113,18 @@ body {
   z-index: 0;
 }
 
+[data-theme="light"] .grid-bg {
+  background-image: 
+    linear-gradient(to right, rgba(0,0,0,0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0,0,0,0.04) 1px, transparent 1px);
+}
+
 /* ─── Animated Grid ─── */
 .grid-bg {
   position: absolute; inset: 0;
   background-image: 
-    linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
+    linear-gradient(to right, rgba(var(--text-rgb),0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--text-rgb),0.02) 1px, transparent 1px);
   background-size: 40px 40px;
   animation: gridPan 20s linear infinite;
   mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
@@ -104,9 +145,13 @@ body {
   transition: opacity 0.5s ease;
 }
 
+[data-theme="light"] .mouse-glow {
+  background: radial-gradient(circle, rgba(124,58,237,0.15) 0%, transparent 60%);
+}
+
 /* ─── Navbar ─── */
 .glass-nav {
-  background: rgba(5,5,5,0.60);
+  background: rgba(var(--bg-rgb),0.60);
   backdrop-filter: blur(32px) saturate(140%);
   -webkit-backdrop-filter: blur(32px) saturate(140%);
 }
@@ -217,7 +262,7 @@ canvas.bg-canvas {
 
 .search-input {
   width: 100%;
-  background: rgba(255,255,255,0.022);
+  background: rgba(var(--text-rgb),0.022);
   border: 1px solid var(--border-8);
   border-radius: 6px;
   padding: 15px 150px 15px 44px;
@@ -232,7 +277,7 @@ canvas.bg-canvas {
 
 .search-input:disabled {
   opacity: 0.6;
-  background: rgba(255,255,255,0.022);
+  background: rgba(var(--text-rgb),0.022);
   color: var(--text-30);
   -webkit-text-fill-color: var(--text-30);
 }
@@ -243,7 +288,7 @@ canvas.bg-canvas {
 
 .search-input:focus {
   border-color: rgba(124,58,237,0.22);
-  background: rgba(255,255,255,0.030);
+  background: rgba(var(--text-rgb),0.030);
   box-shadow: 0 0 0 1px rgba(124,58,237,0.06);
 }
 
@@ -340,7 +385,7 @@ canvas.bg-canvas {
 .market-pulse {
   border: 1px solid var(--border-5);
   border-radius: 6px;
-  background: rgba(255,255,255,0.015);
+  background: rgba(var(--text-rgb),0.015);
   backdrop-filter: blur(20px);
   padding: 16px 18px;
   min-width: 200px;
@@ -400,7 +445,7 @@ canvas.bg-canvas {
 .btn-ghost:hover {
   border-color: var(--border-12);
   color: var(--text-80);
-  background: rgba(255,255,255,0.03);
+  background: rgba(var(--text-rgb),0.03);
 }
 
 /* ─── Chip (example searches) ─── */
@@ -509,6 +554,19 @@ canvas.bg-canvas {
 @keyframes scrollFade {
   0%, 100% { opacity: 0.22; transform: translateY(0);  }
   50%       { opacity: 0.55; transform: translateY(7px); }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Light Mode Fixes for Image Compositing ─── */
+.visual-layer {
+  mix-blend-mode: screen;
+}
+[data-theme="light"] .visual-layer {
+  mix-blend-mode: normal;
 }
 
 @keyframes fadeUp {

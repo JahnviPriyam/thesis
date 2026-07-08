@@ -5,16 +5,7 @@ import SearchBar from './SearchBar';
 import robotHandImg from '../assets/robot_hand.png';
 import humanHandImg from '../assets/human_hand.png';
 
-function BackgroundCanvas() {
-  return (
-    <div style={{
-      position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none',
-    }}>
-      <div className="aurora-bg" />
-      <div className="grid-bg" />
-    </div>
-  );
-}
+
 
 const MKTDATA = [
   { name: 'NIFTY 50',  val: '24,502.15', chg: '+1.34%', pts: [68,72,70,76,74,80,78,84,82,88,85,90], dir: 1 },
@@ -39,8 +30,8 @@ function MarketPulse() {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
-        background: hovered ? 'rgba(8,8,8,0.7)' : 'rgba(5,5,5,0.0)',
-        border: hovered ? '1px solid rgba(255,255,255,0.05)' : '1px solid transparent',
+        background: hovered ? 'rgba(8,8,8,0.7)' : 'rgba(var(--bg-rgb),0.0)',
+        border: hovered ? '1px solid rgba(var(--text-rgb),0.05)' : '1px solid transparent',
         borderRadius: '8px',
         backdropFilter: hovered ? 'blur(24px)' : 'blur(0px)',
         padding: '16px 20px',
@@ -49,7 +40,7 @@ function MarketPulse() {
         transition: 'all 0.4s ease',
       }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
-        <span style={{ fontFamily: 'IBM Plex Sans,sans-serif', fontSize: '9.5px', fontWeight: 500, letterSpacing: '0.13em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.4)' }}>
+        <span style={{ fontFamily: 'IBM Plex Sans,sans-serif', fontSize: '9.5px', fontWeight: 500, letterSpacing: '0.13em', textTransform: 'uppercase', color: 'rgba(var(--text-rgb),0.4)' }}>
           Market Pulse
         </span>
         <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
@@ -59,13 +50,13 @@ function MarketPulse() {
       </div>
       
       {/* Indices */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '16px', paddingBottom: '16px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '16px', paddingBottom: '16px', borderBottom: '1px solid rgba(var(--text-rgb),0.08)' }}>
         {MKTDATA.map(m => (
           <div key={m.name} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
             <div>
-              <div style={{ fontFamily: 'IBM Plex Sans,sans-serif', fontSize: '10px', color: 'rgba(255,255,255,0.4)', letterSpacing: '0.04em', marginBottom: '2px' }}>{m.name}</div>
+              <div style={{ fontFamily: 'IBM Plex Sans,sans-serif', fontSize: '10px', color: 'rgba(var(--text-rgb),0.4)', letterSpacing: '0.04em', marginBottom: '2px' }}>{m.name}</div>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
-                <div style={{ fontFamily: 'IBM Plex Mono,monospace', fontSize: '13.5px', fontWeight: 400, color: 'rgba(255,255,255,0.9)' }}>{m.val}</div>
+                <div style={{ fontFamily: 'IBM Plex Mono,monospace', fontSize: '13.5px', fontWeight: 400, color: 'rgba(var(--text-rgb),0.9)' }}>{m.val}</div>
                 <div style={{ fontFamily: 'IBM Plex Mono,monospace', fontSize: '10.5px', color: 'rgba(120,220,120,0.8)' }}>{m.chg}</div>
               </div>
             </div>
@@ -77,16 +68,16 @@ function MarketPulse() {
       {/* AI Custom Data */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
         <div>
-          <div style={{ fontFamily: 'IBM Plex Sans,sans-serif', fontSize: '9px', color: 'rgba(255,255,255,0.4)', letterSpacing: '0.04em', marginBottom: '4px' }}>AI OUTLOOK</div>
+          <div style={{ fontFamily: 'IBM Plex Sans,sans-serif', fontSize: '9px', color: 'rgba(var(--text-rgb),0.4)', letterSpacing: '0.04em', marginBottom: '4px' }}>AI OUTLOOK</div>
           <div style={{ fontFamily: 'IBM Plex Sans,sans-serif', fontSize: '12px', color: 'rgba(120,220,120,0.9)', fontWeight: 500 }}>Bullish 74%</div>
         </div>
         <div>
-          <div style={{ fontFamily: 'IBM Plex Sans,sans-serif', fontSize: '9px', color: 'rgba(255,255,255,0.4)', letterSpacing: '0.04em', marginBottom: '4px' }}>FEAR & GREED</div>
-          <div style={{ fontFamily: 'IBM Plex Sans,sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.8)', fontWeight: 500 }}>68 <span style={{ color: 'rgba(120,220,120,0.8)' }}>(Greed)</span></div>
+          <div style={{ fontFamily: 'IBM Plex Sans,sans-serif', fontSize: '9px', color: 'rgba(var(--text-rgb),0.4)', letterSpacing: '0.04em', marginBottom: '4px' }}>FEAR & GREED</div>
+          <div style={{ fontFamily: 'IBM Plex Sans,sans-serif', fontSize: '12px', color: 'rgba(var(--text-rgb),0.8)', fontWeight: 500 }}>68 <span style={{ color: 'rgba(120,220,120,0.8)' }}>(Greed)</span></div>
         </div>
         <div>
-          <div style={{ fontFamily: 'IBM Plex Sans,sans-serif', fontSize: '9px', color: 'rgba(255,255,255,0.4)', letterSpacing: '0.04em', marginBottom: '4px' }}>VIX</div>
-          <div style={{ fontFamily: 'IBM Plex Mono,monospace', fontSize: '12px', color: 'rgba(255,255,255,0.8)', fontWeight: 500 }}>13.82</div>
+          <div style={{ fontFamily: 'IBM Plex Sans,sans-serif', fontSize: '9px', color: 'rgba(var(--text-rgb),0.4)', letterSpacing: '0.04em', marginBottom: '4px' }}>VIX</div>
+          <div style={{ fontFamily: 'IBM Plex Mono,monospace', fontSize: '12px', color: 'rgba(var(--text-rgb),0.8)', fontWeight: 500 }}>13.82</div>
         </div>
       </div>
     </div>
@@ -111,11 +102,12 @@ function BreakingNews() {
 
   return (
     <div style={{
-      position: 'absolute', bottom: '15%', right: '6%',
-      background: 'rgba(10,10,10,0.6)', border: '1px solid rgba(124,58,237,0.3)',
+      position: 'absolute', bottom: '8%', right: '6%',
+      background: 'rgba(var(--bg-card-rgb),0.6)', border: '1px solid rgba(124,58,237,0.3)',
       borderRadius: '8px', padding: '12px 16px', maxWidth: '240px',
       backdropFilter: 'blur(12px)',
-      animation: 'floatNews 8s ease-in-out infinite',
+      animation: 'fadeUp 1s ease both, floatNews 8s ease-in-out infinite',
+      animationDelay: '0.85s, 0s',
       zIndex: 10,
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
@@ -126,7 +118,7 @@ function BreakingNews() {
         {headlines.map((h, i) => (
           <div key={i} style={{
             position: 'absolute', inset: 0,
-            fontFamily: 'IBM Plex Sans', fontSize: '12px', color: 'rgba(255,255,255,0.9)', lineHeight: 1.4,
+            fontFamily: 'IBM Plex Sans', fontSize: '12px', color: 'rgba(var(--text-rgb),0.9)', lineHeight: 1.4,
             opacity: i === idx ? 1 : 0, transform: `translateY(${i === idx ? 0 : 10}px)`,
             transition: 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)',
             pointerEvents: i === idx ? 'auto' : 'none'
@@ -135,7 +127,7 @@ function BreakingNews() {
           </div>
         ))}
       </div>
-      <div style={{ fontFamily: 'IBM Plex Mono', fontSize: '9px', color: 'rgba(255,255,255,0.4)', marginTop: '8px' }}>2 min ago</div>
+      <div style={{ fontFamily: 'IBM Plex Mono', fontSize: '9px', color: 'rgba(var(--text-rgb),0.4)', marginTop: '8px' }}>2 min ago</div>
     </div>
   );
 }
@@ -286,7 +278,7 @@ export default function HeroSection({ onResearchComplete }) {
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsMouseIn(true)}
       onMouseLeave={() => setIsMouseIn(false)}
-      style={{ minHeight: '100vh', position: 'relative', overflowX: 'clip', overflowY: 'visible', background: 'var(--bg-0)' }}
+      style={{ minHeight: '100vh', position: 'relative', overflowX: 'clip', overflowY: 'visible', background: 'transparent' }}
     >
       {/* Mouse Follow Glow */}
       {isMouseIn && (
@@ -301,11 +293,7 @@ export default function HeroSection({ onResearchComplete }) {
         transform: `scale(${cameraScale})`,
         transition: 'transform 3.5s cubic-bezier(0.2, 0.8, 0.2, 1)',
       }}>
-        <BackgroundCanvas />
         <div className="noise-overlay"/>
-
-        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '180px', background: 'linear-gradient(to bottom,rgba(5,5,5,0.96),transparent)', zIndex: 1, pointerEvents: 'none' }}/>
-        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '260px', background: 'linear-gradient(to top,rgba(5,5,5,1),transparent)', zIndex: 1, pointerEvents: 'none' }}/>
 
         {/* Volumetric horizontal light rays from the orb */}
         <div style={{
@@ -323,7 +311,7 @@ export default function HeroSection({ onResearchComplete }) {
         <BreakingNews />
 
         {/* ── VISUAL LAYER — hands + orb, centered ── */}
-        <div style={{
+        <div className="visual-layer" style={{
           position: 'absolute',
           top: '50%', left: '50%',
           transform: `translate(calc(-50% - 40px + ${prlxX * -3}px), calc(-50% - 5vh + ${prlxY * -3}px))`,
@@ -378,7 +366,6 @@ export default function HeroSection({ onResearchComplete }) {
             animation: 'robotFloat 16s ease-in-out infinite, fadeIn 1.4s ease both',
             transform: `translateX(${searchLength * 2}px)`,
             transition: 'transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)',
-            mixBlendMode: 'screen',
             WebkitMaskImage: 'radial-gradient(circle at 50% 50%, black 50%, transparent 70%)',
             maskImage: 'radial-gradient(circle at 50% 50%, black 50%, transparent 70%)',
           }}>
@@ -410,14 +397,13 @@ export default function HeroSection({ onResearchComplete }) {
             animation: 'humanFloat 19s ease-in-out infinite, fadeIn 1.4s ease both',
             transform: `translateX(-${searchLength * 2}px)`,
             transition: 'transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)',
-            mixBlendMode: 'screen',
             WebkitMaskImage: 'radial-gradient(circle at 50% 50%, black 45%, transparent 72%)',
             maskImage: 'radial-gradient(circle at 50% 50%, black 45%, transparent 72%)',
           }}>
             <img src={humanHandImg} alt="Human hand" style={{ 
               width: '100%', height: '100%', objectFit: 'contain',
               transform: 'rotate(1.5deg)',
-              filter: handIlluminated ? 'brightness(1.6) drop-shadow(-20px 0px 40px rgba(124,58,237,0.7))' : 'drop-shadow(-5px 0px 15px rgba(124,58,237,0.2))',
+              filter: handIlluminated ? 'brightness(1.6) drop-shadow(-20px 0px 40px rgba(124,58,237,0.7))' : 'brightness(1.1) drop-shadow(-10px 0px 20px rgba(124,58,237,0.4))',
               transition: 'filter 1s ease-in-out'
             }} />
           </div>
@@ -446,11 +432,11 @@ export default function HeroSection({ onResearchComplete }) {
             {/* Heading */}
             <h1 className={fadeClass} style={{
                 fontFamily: 'IBM Plex Sans, sans-serif',
-                fontSize: 'clamp(42px, 5.2vw, 82px)',
+                fontSize: 'clamp(38px, 4.8vw, 76px)',
                 fontWeight: 700, letterSpacing: '-0.035em', lineHeight: 1.02,
-                color: 'rgba(255,255,255,0.96)',
+                color: 'rgba(var(--text-rgb),0.96)',
                 marginBottom: '24px',
-                animation: 'fadeUp 1.0s ease both', animationDelay: '0.22s',
+                animation: 'fadeUp 1.0s ease both', animationDelay: '0.25s',
               }}>
                 Where intelligence
                 <br />
@@ -463,22 +449,22 @@ export default function HeroSection({ onResearchComplete }) {
               {/* Subtitle */}
               <p className={fadeClass} style={{
                 fontFamily: 'IBM Plex Sans, sans-serif', fontSize: '17px', fontWeight: 300,
-                color: 'rgba(255,255,255,0.45)', lineHeight: 1.8, letterSpacing: '0.01em',
+                color: 'rgba(var(--text-rgb),0.45)', lineHeight: 1.8, letterSpacing: '0.01em',
                 marginBottom: '32px',
-                animation: 'fadeUp 1.0s ease both', animationDelay: '0.36s',
+                animation: 'fadeUp 1.0s ease both', animationDelay: '0.40s',
                 maxWidth: '440px'
               }}>
                 AI-powered equity research with transparent reasoning, live market intelligence, and institutional-grade analysis.
               </p>
 
                 {/* Search */}
-                <div className={fadeClass} style={{ position: 'relative', zIndex: 50, animation: 'fadeUp 1.0s ease both', animationDelay: '0.50s' }}>
+                <div className={fadeClass} style={{ position: 'relative', zIndex: 50, animation: 'fadeUp 1.0s ease both', animationDelay: '0.55s' }}>
                   <SearchBar onAnalyzeHover={setAnalyzeHover} onTyping={handleTyping} onAnalyze={handleAnalyze} isLoading={isAnalyzing} />
                   {isAnalyzing && (
                     <div style={{
                       marginTop: '16px',
                       fontFamily: 'IBM Plex Sans, sans-serif', fontSize: '13px',
-                      color: 'rgba(255,255,255,0.7)', letterSpacing: '0.02em',
+                      color: 'rgba(var(--text-rgb),0.7)', letterSpacing: '0.02em',
                       animation: 'fadeIn 0.5s ease',
                     }}>
                       {loadingMessage}
@@ -490,8 +476,8 @@ export default function HeroSection({ onResearchComplete }) {
               <div className={fadeClass} style={{
               marginTop: '24px',
               fontFamily: 'Inter, sans-serif', fontSize: '11px', fontWeight: 600,
-              color: 'rgba(255,255,255,0.75)', letterSpacing: '0.08em', textTransform: 'uppercase',
-              animation: 'fadeUp 1.0s ease both', animationDelay: '0.60s',
+              color: 'rgba(var(--text-rgb),0.75)', letterSpacing: '0.08em', textTransform: 'uppercase',
+              animation: 'fadeUp 1.0s ease both', animationDelay: '0.85s',
             }}>
               Institutional-grade AI Research
             </div>
@@ -500,14 +486,14 @@ export default function HeroSection({ onResearchComplete }) {
               <div className={fadeClass} style={{
               display: 'flex', gap: '0',
               marginTop: '24px',
-              animation: 'fadeUp 1.0s ease both', animationDelay: '0.72s',
+              animation: 'fadeUp 1.0s ease both', animationDelay: '1.0s',
             }}>
               {STATS.map(s => (
-                <div key={s.lbl} style={{ borderLeft: '1px solid rgba(255,255,255,0.25)', paddingLeft: '18px', paddingRight: '22px' }}>
-                  <div style={{ fontFamily: 'IBM Plex Mono,monospace', fontSize: 'clamp(15px, 1.7vw, 19px)', fontWeight: 500, color: 'rgba(255,255,255,1)', letterSpacing: '-0.01em' }}>
+                <div key={s.lbl} style={{ borderLeft: '1px solid rgba(var(--text-rgb),0.25)', paddingLeft: '18px', paddingRight: '22px' }}>
+                  <div style={{ fontFamily: 'IBM Plex Mono,monospace', fontSize: 'clamp(15px, 1.7vw, 19px)', fontWeight: 500, color: 'rgba(var(--text-rgb),1)', letterSpacing: '-0.01em' }}>
                     {s.val}
                   </div>
-                  <div style={{ fontFamily: 'IBM Plex Sans,sans-serif', fontSize: '9px', fontWeight: 400, color: 'rgba(255,255,255,0.75)', letterSpacing: '0.08em', textTransform: 'uppercase', marginTop: '3px' }}>
+                  <div style={{ fontFamily: 'IBM Plex Sans,sans-serif', fontSize: '9px', fontWeight: 400, color: 'rgba(var(--text-rgb),0.75)', letterSpacing: '0.08em', textTransform: 'uppercase', marginTop: '3px' }}>
                     {s.lbl}
                   </div>
                 </div>
@@ -520,7 +506,7 @@ export default function HeroSection({ onResearchComplete }) {
         <div className={`market-pulse-wrapper ${fadeClass}`} style={{
           position: 'absolute', top: '80px', right: '16px',
           zIndex: 3, opacity: heroOp * 0.15,
-          animation: 'fadeIn 1.4s ease both', animationDelay: '0.5s',
+          animation: 'fadeIn 1.4s ease both', animationDelay: '0.70s',
           filter: 'blur(0.5px)',
         }}>
           <MarketPulse />
@@ -532,10 +518,10 @@ export default function HeroSection({ onResearchComplete }) {
           zIndex: 3, opacity: heroOp,
           display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px',
         }}>
-          <div style={{ width: '22px', height: '34px', border: '1px solid rgba(255,255,255,0.22)', borderRadius: '12px', position: 'relative', display: 'flex', justifyContent: 'center' }}>
-            <div style={{ width: '2px', height: '7px', background: 'rgba(255,255,255,0.88)', borderRadius: '2px', marginTop: '5px', animation: 'scrollBounce 2s ease-in-out infinite' }}/>
+          <div style={{ width: '22px', height: '34px', border: '1px solid rgba(var(--text-rgb),0.22)', borderRadius: '12px', position: 'relative', display: 'flex', justifyContent: 'center' }}>
+            <div style={{ width: '2px', height: '7px', background: 'rgba(var(--text-rgb),0.88)', borderRadius: '2px', marginTop: '5px', animation: 'scrollBounce 2s ease-in-out infinite' }}/>
           </div>
-          <span style={{ fontFamily: 'IBM Plex Sans,sans-serif', fontSize: '10px', color: 'rgba(255,255,255,0.46)', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
+          <span style={{ fontFamily: 'IBM Plex Sans,sans-serif', fontSize: '10px', color: 'rgba(var(--text-rgb),0.46)', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
             Scroll to explore
           </span>
         </div>

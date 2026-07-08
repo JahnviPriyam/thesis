@@ -124,7 +124,7 @@ export default function NotFoundPage() {
           fontFamily: 'IBM Plex Sans, sans-serif',
           fontSize: 'clamp(48px, 7vw, 88px)',
           fontWeight: 700, letterSpacing: '-0.03em',
-          color: 'rgba(255,255,255,0.88)', lineHeight: 1.04,
+          color: 'rgba(var(--text-rgb),0.88)', lineHeight: 1.04,
           marginBottom: '20px',
         }}>
           Unable to locate
@@ -137,7 +137,7 @@ export default function NotFoundPage() {
         <p style={{
           fontFamily: 'IBM Plex Sans, sans-serif',
           fontSize: '14.5px', fontWeight: 300,
-          color: 'rgba(255,255,255,0.30)', lineHeight: 1.75,
+          color: 'rgba(var(--text-rgb),0.30)', lineHeight: 1.75,
           marginBottom: '40px', maxWidth: '380px', margin: '0 auto 40px',
         }}>
           The intelligence you are searching for has dissolved into the network.
@@ -150,16 +150,16 @@ export default function NotFoundPage() {
             fontFamily: 'IBM Plex Sans, sans-serif',
             fontSize: '13px', fontWeight: 500,
             background: 'transparent',
-            color: 'rgba(255,255,255,0.55)',
-            border: '1px solid rgba(255,255,255,0.10)',
+            color: 'rgba(var(--text-rgb),0.55)',
+            border: '1px solid rgba(var(--text-rgb),0.10)',
             borderRadius: '5px',
             padding: '11px 24px',
             cursor: 'pointer',
             letterSpacing: '0.02em',
             transition: 'all 0.22s ease',
           }}
-          onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.22)'; e.currentTarget.style.color = 'rgba(255,255,255,0.85)'; }}
-          onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.10)'; e.currentTarget.style.color = 'rgba(255,255,255,0.55)'; }}
+          onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(var(--text-rgb),0.22)'; e.currentTarget.style.color = 'rgba(var(--text-rgb),0.85)'; }}
+          onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(var(--text-rgb),0.10)'; e.currentTarget.style.color = 'rgba(var(--text-rgb),0.55)'; }}
         >
           ← Return to Intelligence
         </button>

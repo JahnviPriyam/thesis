@@ -9,7 +9,7 @@ export default function HowItWorksSection() {
   ];
 
   return (
-    <section style={{ minHeight: '100vh', padding: '140px 48px', color: 'white', maxWidth: '1000px', margin: '0 auto' }}>
+    <section style={{ minHeight: '100vh', padding: '140px 48px', color: 'var(--text-100)', maxWidth: '1000px', margin: '0 auto' }}>
       <h1 style={{ fontFamily: 'IBM Plex Sans, sans-serif', fontSize: '48px', fontWeight: 600, textAlign: 'center', marginBottom: '80px' }}>
         How It Works
       </h1>
@@ -21,14 +21,14 @@ export default function HowItWorksSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 0.8, type: 'spring' }}
-            style={{ display: 'flex', gap: '32px', background: 'rgba(255,255,255,0.02)', padding: '48px', borderRadius: '24px', border: '1px solid rgba(255,255,255,0.05)' }}
+            style={{ display: 'flex', gap: '32px', background: 'rgba(var(--text-rgb),0.02)', padding: '48px', borderRadius: '24px', border: '1px solid rgba(var(--text-rgb),0.05)' }}
           >
             <div style={{ padding: '24px', background: 'rgba(124,58,237,0.1)', borderRadius: '16px', height: 'fit-content' }}>
               {step.icon}
             </div>
             <div>
               <h3 style={{ fontFamily: 'IBM Plex Sans, sans-serif', fontSize: '24px', marginBottom: '16px' }}>{step.title}</h3>
-              <p style={{ fontFamily: 'IBM Plex Sans, sans-serif', fontSize: '16px', color: 'rgba(255,255,255,0.5)', lineHeight: 1.6 }}>{step.text}</p>
+              <p style={{ fontFamily: 'IBM Plex Sans, sans-serif', fontSize: '16px', color: 'rgba(var(--text-rgb),0.5)', lineHeight: 1.6 }}>{step.text}</p>
             </div>
           </motion.div>
         ))}

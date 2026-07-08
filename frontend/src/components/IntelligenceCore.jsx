@@ -80,22 +80,22 @@ export default function IntelligenceCore({ size = 300, analyzeHover = false, isT
     >
       {/* Atmospheric glow layers */}
       <div style={{
-        position: 'absolute', inset: '-80px', borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(124,58,237,0.1) 0%, transparent 60%)',
+        position: 'absolute', inset: '-90px', borderRadius: '50%',
+        background: 'radial-gradient(circle, rgba(124,58,237,0.15) 0%, transparent 65%)',
         animation: `corePulse ${isAnalyzing ? '0.4s' : isTyping ? '0.8s' : analyzeHover ? '2s' : '9s'} ease-in-out infinite`,
         transition: 'animation-duration 0.5s ease',
         pointerEvents: 'none',
       }} />
       <div style={{
-        position: 'absolute', inset: '-30px', borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(124,58,237,0.15) 0%, transparent 62%)',
+        position: 'absolute', inset: '-40px', borderRadius: '50%',
+        background: 'radial-gradient(circle, rgba(124,58,237,0.2) 0%, transparent 70%)',
         animation: `corePulse ${isAnalyzing ? '0.3s' : isTyping ? '0.5s' : analyzeHover ? '1.5s' : '6s'} ease-in-out infinite 1.5s`,
         transition: 'animation-duration 0.5s ease',
         pointerEvents: 'none',
       }} />
       <div style={{
-        position: 'absolute', inset: '-8px', borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(170,100,255,0.40) 0%, transparent 58%)',
+        position: 'absolute', inset: '-12px', borderRadius: '50%',
+        background: 'radial-gradient(circle, rgba(170,100,255,0.60) 0%, transparent 65%)',
         animation: `innerGlow ${isAnalyzing ? '0.5s' : isTyping ? '1s' : '4.5s'} ease-in-out infinite alternate`,
         transition: 'animation-duration 0.5s ease',
         pointerEvents: 'none',
@@ -112,7 +112,7 @@ export default function IntelligenceCore({ size = 300, analyzeHover = false, isT
           </clipPath>
 
           <radialGradient id={coreGradId} cx="50%" cy="50%" r="50%">
-            <stop offset="0%"   stopColor="rgba(200,140,255,0.12)" />
+            <stop offset="0%"   stopColor="rgba(200,140,255,0.25)" />
             <stop offset="30%"  stopColor="rgba(124,58,237,0.06)" />
             <stop offset="100%" stopColor="rgba(20,8,50,0.02)" />
           </radialGradient>
@@ -142,68 +142,71 @@ export default function IntelligenceCore({ size = 300, analyzeHover = false, isT
         {/* Background sphere */}
         <circle cx="50" cy="50" r="46" fill={`url(#${coreGradId})`} />
 
-        {/* Network edges - Base connections */}
-        <g clipPath={`url(#oc-${size})`}>
-          {edges.map(([a, b], i) => (
-            <line
-              key={`base-${i}`}
-              x1={n[a].cx} y1={n[a].cy}
-              x2={n[b].cx} y2={n[b].cy}
-              stroke="rgba(170,100,255,0.4)"
-              strokeWidth="0.6"
-            >
-              <animate
-                attributeName="opacity"
-                values="0.2;0.85;0.2"
-                dur={`${5 + (i % 6)}s`}
-                begin={`${(i * 0.38) % 5}s`}
-                repeatCount="indefinite"
-              />
-            </line>
-          ))}
-          {/* Neural Data Packets (only on some paths) */}
-          {edges.slice(0, 12).map(([a, b], i) => (
-            <line
-              key={`packet-${i}`}
-              x1={n[a].cx} y1={n[a].cy}
-              x2={n[b].cx} y2={n[b].cy}
-              stroke="rgba(255,255,255,0.95)"
-              strokeWidth="0.8"
-              strokeDasharray="1 15"
-              opacity={isAnalyzing ? 1 : 0.6}
-            >
-              <animate
-                attributeName="stroke-dashoffset"
-                values="16;0"
-                dur={`${isAnalyzing ? 0.3 : 1.5 + (i % 2)}s`}
-                repeatCount="indefinite"
-              />
-            </line>
-          ))}
-        </g>
-
-        {/* Network nodes */}
-        <g>
-          {network.map((nd, i) => (
-            <circle key={nd.id} cx={nd.cx} cy={nd.cy} r={nd.r}
-              fill={nd.id === 'c' ? 'rgba(200,140,255,0.95)' : 'rgba(170,100,255,0.80)'}
-            >
-              <animate attributeName="opacity"
-                values={nd.id === 'c' ? '0.7;1;0.7' : '0.25;0.80;0.25'}
-                dur={`${3.5 + (i % 5)}s`}
-                begin={`${(i * 0.44) % 4}s`}
-                repeatCount="indefinite"
-              />
-              {nd.r > 0.8 && (
-                <animate attributeName="r"
-                  values={`${nd.r};${nd.r * 1.4};${nd.r}`}
-                  dur={`${4.5 + (i % 3)}s`}
-                  begin={`${(i * 0.3) % 3}s`}
+        {/* Internal graph container (slow rotation) */}
+        <g style={{ transformOrigin: '50px 50px', animation: 'slowSpin 120s linear infinite' }}>
+          {/* Network edges - Base connections */}
+          <g clipPath={`url(#oc-${size})`}>
+            {edges.map(([a, b], i) => (
+              <line
+                key={`base-${i}`}
+                x1={n[a].cx} y1={n[a].cy}
+                x2={n[b].cx} y2={n[b].cy}
+                stroke="rgba(170,100,255,0.4)"
+                strokeWidth="0.6"
+              >
+                <animate
+                  attributeName="opacity"
+                  values="0.2;0.85;0.2"
+                  dur={`${5 + (i % 6)}s`}
+                  begin={`${(i * 0.38) % 5}s`}
                   repeatCount="indefinite"
                 />
-              )}
-            </circle>
-          ))}
+              </line>
+            ))}
+            {/* Neural Data Packets (only on some paths) */}
+            {edges.slice(0, 12).map(([a, b], i) => (
+              <line
+                key={`packet-${i}`}
+                x1={n[a].cx} y1={n[a].cy}
+                x2={n[b].cx} y2={n[b].cy}
+                stroke="rgba(var(--text-rgb),0.95)"
+                strokeWidth="0.8"
+                strokeDasharray="1 15"
+                opacity={isAnalyzing ? 1 : 0.6}
+              >
+                <animate
+                  attributeName="stroke-dashoffset"
+                  values="16;0"
+                  dur={`${isAnalyzing ? 0.3 : 1.5 + (i % 2)}s`}
+                  repeatCount="indefinite"
+                />
+              </line>
+            ))}
+          </g>
+
+          {/* Network nodes */}
+          <g>
+            {network.map((nd, i) => (
+              <circle key={nd.id} cx={nd.cx} cy={nd.cy} r={nd.r}
+                fill={nd.id === 'c' ? 'rgba(200,140,255,0.95)' : 'rgba(170,100,255,0.80)'}
+              >
+                <animate attributeName="opacity"
+                  values={nd.id === 'c' ? '0.7;1;0.7' : '0.25;0.80;0.25'}
+                  dur={`${3.5 + (i % 5)}s`}
+                  begin={`${(i * 0.44) % 4}s`}
+                  repeatCount="indefinite"
+                />
+                {nd.r > 0.8 && (
+                  <animate attributeName="r"
+                    values={`${nd.r};${nd.r * 1.4};${nd.r}`}
+                    dur={`${4.5 + (i % 3)}s`}
+                    begin={`${(i * 0.3) % 3}s`}
+                    repeatCount="indefinite"
+                  />
+                )}
+              </circle>
+            ))}
+          </g>
         </g>
 
         {/* Tiny financial bar graph (orbiting, bottom-right of orb) */}

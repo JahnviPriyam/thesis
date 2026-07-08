@@ -30,12 +30,12 @@ export default function PricingSection() {
   ];
 
   return (
-    <section style={{ minHeight: '100vh', padding: '140px 48px', color: 'white', maxWidth: '1200px', margin: '0 auto' }}>
+    <section style={{ minHeight: '100vh', padding: '140px 48px', color: 'var(--text-100)', maxWidth: '1200px', margin: '0 auto' }}>
       <div style={{ textAlign: 'center', marginBottom: '80px' }}>
         <h1 style={{ fontFamily: 'IBM Plex Sans, sans-serif', fontSize: '48px', fontWeight: 600, marginBottom: '24px' }}>
           Transparent Pricing
         </h1>
-        <p style={{ fontFamily: 'IBM Plex Sans, sans-serif', fontSize: '18px', color: 'rgba(255,255,255,0.5)', maxWidth: '600px', margin: '0 auto' }}>
+        <p style={{ fontFamily: 'IBM Plex Sans, sans-serif', fontSize: '18px', color: 'rgba(var(--text-rgb),0.5)', maxWidth: '600px', margin: '0 auto' }}>
           Choose the right plan to empower your research with institutional-grade AI analysis.
         </p>
       </div>
@@ -48,8 +48,8 @@ export default function PricingSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: i * 0.1 }}
             style={{
-              background: plan.highlighted ? 'rgba(124,58,237,0.1)' : 'rgba(255,255,255,0.02)',
-              border: plan.highlighted ? '1px solid rgba(124,58,237,0.5)' : '1px solid rgba(255,255,255,0.05)',
+              background: plan.highlighted ? 'rgba(124,58,237,0.1)' : 'rgba(var(--text-rgb),0.02)',
+              border: plan.highlighted ? '1px solid rgba(124,58,237,0.5)' : '1px solid rgba(var(--text-rgb),0.05)',
               padding: '48px 32px',
               borderRadius: '24px',
               position: 'relative',
@@ -68,13 +68,13 @@ export default function PricingSection() {
               </div>
             )}
             <h3 style={{ fontFamily: 'IBM Plex Sans, sans-serif', fontSize: '24px', fontWeight: 600, marginBottom: '8px' }}>{plan.name}</h3>
-            <p style={{ fontFamily: 'IBM Plex Sans, sans-serif', fontSize: '14px', color: 'rgba(255,255,255,0.5)', marginBottom: '32px', minHeight: '40px' }}>{plan.description}</p>
+            <p style={{ fontFamily: 'IBM Plex Sans, sans-serif', fontSize: '14px', color: 'rgba(var(--text-rgb),0.5)', marginBottom: '32px', minHeight: '40px' }}>{plan.description}</p>
             <div style={{ fontFamily: 'IBM Plex Sans, sans-serif', fontSize: '48px', fontWeight: 600, marginBottom: '32px' }}>
               {plan.price}
             </div>
             <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 48px 0', display: 'flex', flexDirection: 'column', gap: '16px' }}>
               {plan.features.map((feature, j) => (
-                <li key={j} style={{ display: 'flex', alignItems: 'center', gap: '12px', fontFamily: 'IBM Plex Sans, sans-serif', fontSize: '15px', color: 'rgba(255,255,255,0.8)' }}>
+                <li key={j} style={{ display: 'flex', alignItems: 'center', gap: '12px', fontFamily: 'IBM Plex Sans, sans-serif', fontSize: '15px', color: 'rgba(var(--text-rgb),0.8)' }}>
                   <Check size={18} color="#A78BFA" /> {feature}
                 </li>
               ))}
@@ -84,14 +84,14 @@ export default function PricingSection() {
                 width: '100%', padding: '16px', borderRadius: '12px',
                 border: 'none', cursor: 'pointer',
                 fontFamily: 'IBM Plex Sans, sans-serif', fontSize: '15px', fontWeight: 600,
-                background: plan.highlighted ? '#7C3AED' : 'rgba(255,255,255,0.1)',
-                color: 'white', transition: 'background 0.2s'
+                background: plan.highlighted ? '#7C3AED' : 'rgba(var(--text-rgb),0.1)',
+                color: 'var(--text-100)', transition: 'background 0.2s'
               }}
               onMouseEnter={(e) => {
-                if(!plan.highlighted) e.target.style.background = 'rgba(255,255,255,0.2)';
+                if(!plan.highlighted) e.target.style.background = 'rgba(var(--text-rgb),0.2)';
               }}
               onMouseLeave={(e) => {
-                if(!plan.highlighted) e.target.style.background = 'rgba(255,255,255,0.1)';
+                if(!plan.highlighted) e.target.style.background = 'rgba(var(--text-rgb),0.1)';
               }}
             >
               {plan.buttonText}

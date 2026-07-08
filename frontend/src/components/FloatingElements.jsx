@@ -116,8 +116,8 @@ export default function FloatingElements({ isTyping, analyzePhase = 'idle' }) {
             animation: `streamInLeft ${analyzePhase === 'input' ? 0.3 : (isTyping ? 0.8 : 2.5 + Math.random())}s linear infinite ${Math.random()}s`,
             opacity: 0,
             width: '2px', height: '2px', borderRadius: '50%',
-            background: 'rgba(255,255,255,0.4)',
-            boxShadow: '0 0 4px rgba(255,255,255,0.2)'
+            background: 'rgba(var(--text-rgb),0.4)',
+            boxShadow: '0 0 4px rgba(var(--text-rgb),0.2)'
           }}/>
         ))}
       </div>
@@ -166,7 +166,7 @@ export default function FloatingElements({ isTyping, analyzePhase = 'idle' }) {
               
               <div style={{ opacity: baseOpacity, transition: 'opacity 0.8s ease' }}>
                 {frag.type === 'text' && (
-                  <span style={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: '11px', color: 'rgba(255,255,255,0.7)', letterSpacing: '0.05em' }}>
+                  <span style={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: '11px', color: 'rgba(var(--text-rgb),0.7)', letterSpacing: '0.05em' }}>
                     {frag.val}
                   </span>
                 )}

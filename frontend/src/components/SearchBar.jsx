@@ -51,12 +51,12 @@ export default function SearchBar({ onAnalyzeHover, onTyping, onAnalyze, isLoadi
         }}>
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
             <circle cx="6" cy="6" r="4.5"
-              stroke={focused ? 'rgba(124,58,237,0.45)' : 'rgba(255,255,255,0.18)'}
+              stroke={focused ? 'rgba(124,58,237,0.45)' : 'rgba(var(--text-rgb),0.18)'}
               strokeWidth="1.1"
               style={{ transition: 'stroke 0.3s ease' }}
             />
             <line x1="9.5" y1="9.5" x2="12.5" y2="12.5"
-              stroke={focused ? 'rgba(124,58,237,0.45)' : 'rgba(255,255,255,0.18)'}
+              stroke={focused ? 'rgba(124,58,237,0.45)' : 'rgba(var(--text-rgb),0.18)'}
               strokeWidth="1.1" strokeLinecap="round"
               style={{ transition: 'stroke 0.3s ease' }}
             />
@@ -67,7 +67,7 @@ export default function SearchBar({ onAnalyzeHover, onTyping, onAnalyze, isLoadi
           id="company-search"
           className="search-input"
           type="text"
-          placeholder="Search Apple, NVIDIA, TSLA, 'AI Chips'..."
+          placeholder='Search Apple, NVIDIA, TSLA, "AI Chips", or "Quantum Computing"'
           value={value}
           disabled={isLoading}
           onChange={e => {
@@ -113,33 +113,33 @@ export default function SearchBar({ onAnalyzeHover, onTyping, onAnalyze, isLoadi
              MOCK_TICKERS.filter(t => t.symbol.toLowerCase().includes(value.toLowerCase()) || t.name.toLowerCase().includes(value.toLowerCase())).map(t => (
                <div key={t.symbol} 
                  onMouseDown={() => handleSearch(t.name)}
-                 style={{ padding: '10px 16px', display: 'flex', justifyContent: 'space-between', cursor: 'pointer', borderBottom: '1px solid rgba(255,255,255,0.05)' }}
+                 style={{ padding: '10px 16px', display: 'flex', justifyContent: 'space-between', cursor: 'pointer', borderBottom: '1px solid rgba(var(--text-rgb),0.05)' }}
                  onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(124,58,237,0.15)'}
                  onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
                >
-                 <span style={{ color: 'white', fontSize: '13px', fontFamily: 'IBM Plex Sans' }}>{t.name}</span>
-                 <span style={{ color: 'rgba(255,255,255,0.4)', fontSize: '12px', fontFamily: 'IBM Plex Mono' }}>{t.symbol}</span>
+                 <span style={{ color: 'var(--text-100)', fontSize: '13px', fontFamily: 'IBM Plex Sans' }}>{t.name}</span>
+                 <span style={{ color: 'rgba(var(--text-rgb),0.4)', fontSize: '12px', fontFamily: 'IBM Plex Mono' }}>{t.symbol}</span>
                </div>
              ))
           ) : (
              <div style={{ padding: '0 16px' }}>
                {recentSearches.length > 0 && (
                  <>
-                   <div style={{ fontSize: '10px', color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', marginBottom: '8px' }}>Recent Searches</div>
+                   <div style={{ fontSize: '10px', color: 'rgba(var(--text-rgb),0.4)', textTransform: 'uppercase', marginBottom: '8px' }}>Recent Searches</div>
                    {recentSearches.map(rs => (
-                     <div key={rs} onMouseDown={() => handleSearch(rs)} style={{ padding: '8px 8px', margin: '0 -8px', borderRadius: '6px', color: 'rgba(255,255,255,0.8)', fontSize: '13px', cursor: 'pointer' }}
+                     <div key={rs} onMouseDown={() => handleSearch(rs)} style={{ padding: '8px 8px', margin: '0 -8px', borderRadius: '6px', color: 'rgba(var(--text-rgb),0.8)', fontSize: '13px', cursor: 'pointer' }}
                        onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(124,58,237,0.15)'}
                        onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
                      >
                        <span style={{ marginRight: '8px', opacity: 0.5 }}>🕒</span> {rs}
                      </div>
                    ))}
-                   <div style={{ height: '1px', background: 'rgba(255,255,255,0.08)', margin: '8px 0' }}/>
+                   <div style={{ height: '1px', background: 'rgba(var(--text-rgb),0.08)', margin: '8px 0' }}/>
                  </>
                )}
-               <div style={{ fontSize: '10px', color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', marginBottom: '8px', marginTop: '8px' }}>Trending</div>
+               <div style={{ fontSize: '10px', color: 'rgba(var(--text-rgb),0.4)', textTransform: 'uppercase', marginBottom: '8px', marginTop: '8px' }}>Trending</div>
                {['Quantum Computing', 'AI Chips', 'TSLA Autopilot'].map(ts => (
-                 <div key={ts} onMouseDown={() => handleSearch(ts)} style={{ padding: '8px 8px', margin: '0 -8px', borderRadius: '6px', color: 'rgba(255,255,255,0.8)', fontSize: '13px', cursor: 'pointer' }}
+                 <div key={ts} onMouseDown={() => handleSearch(ts)} style={{ padding: '8px 8px', margin: '0 -8px', borderRadius: '6px', color: 'rgba(var(--text-rgb),0.8)', fontSize: '13px', cursor: 'pointer' }}
                    onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(124,58,237,0.15)'}
                    onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
                  >
@@ -155,7 +155,7 @@ export default function SearchBar({ onAnalyzeHover, onTyping, onAnalyze, isLoadi
       <div style={{ marginTop: '10px', display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
         <span style={{
           fontFamily: 'IBM Plex Sans, sans-serif',
-          fontSize: '10.5px', color: 'rgba(255,255,255,0.7)', letterSpacing: '0.04em',
+          fontSize: '10.5px', color: 'rgba(var(--text-rgb),0.7)', letterSpacing: '0.04em',
         }}>
           Popular searches
         </span>
