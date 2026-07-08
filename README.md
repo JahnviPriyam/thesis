@@ -55,14 +55,50 @@ THESIS is a premium, AI-powered equity research platform that provides instituti
    - The backend will start on `http://localhost:3001`
    - The frontend will start on `http://localhost:5173`
 
-## Deployment
+---
 
-The repository is structured to be easily deployed on modern cloud platforms:
+## 🚀 Live Deployment Guide (100% Free)
 
-- **Frontend:** Can be deployed as a static site on platforms like **Vercel** or **Netlify**. Set the build directory to `frontend` and the build command to `npm run build`.
-- **Backend:** Can be deployed as a web service on platforms like **Render** or **Railway**. Set the root directory to `backend`, the start command to `node index.js`, and ensure you add the `GEMINI_API_KEY` to the environment variables.
+Because this platform uses a separate React frontend and Node.js backend, you will need to deploy them as two separate services and connect them. Here is the easiest, completely free way to do it using **Render** for the backend and **Vercel** for the frontend.
 
-*Note: For production, remember to update the fetch URL in `frontend/src/components/HeroSection.jsx` to point to your live backend URL.*
+### Step 1: Deploy the Backend (The AI Engine) on Render
+1. Go to [Render.com](https://render.com/) and sign in with GitHub.
+2. Click **New +** and select **Web Service**.
+3. Connect your GitHub repository.
+4. Set the exact configurations:
+   - **Root Directory:** `backend`
+   - **Build Command:** `npm install`
+   - **Start Command:** `node index.js`
+   - **Instance Type:** Free
+5. Click **Advanced** and add an **Environment Variable**:
+   - **Key:** `GEMINI_API_KEY`
+   - **Value:** `(paste your actual API key here)`
+6. Click **Create Web Service**. 
+7. Wait 3-5 minutes for it to deploy. Once it says "Live", **copy the URL they give you** (it will look something like `https://thesis-api.onrender.com`).
+
+### Step 2: Connect the Frontend to the Live Backend
+1. Open the file `frontend/src/components/HeroSection.jsx` in your code editor.
+2. Find the fetch request around line 198:
+   ```javascript
+   const response = await fetch('http://localhost:3001/api/analyze', { ... })
+   ```
+3. Change `http://localhost:3001` to your new live Render URL. Example:
+   ```javascript
+   const response = await fetch('https://thesis-api.onrender.com/api/analyze', { ... })
+   ```
+4. Commit and push this single line change to GitHub:
+   ```bash
+   git add .
+   git commit -m "Update API URL for production"
+   git push origin main
+   ```
+
+### Step 3: Deploy the Frontend (The UI) on Vercel
+1. Go to [Vercel.com](https://vercel.com/) and sign in with GitHub.
+2. Click **Add New Project** and select your GitHub repository.
+3. In the configuration, edit the **Root Directory** and type `frontend`.
+4. Leave everything else as default and click **Deploy**.
+5. Once it finishes building, Vercel will give you a live URL to access the platform!
 
 ## License
 MIT
