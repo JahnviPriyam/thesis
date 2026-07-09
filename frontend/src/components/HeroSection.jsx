@@ -132,7 +132,7 @@ function BreakingNews() {
   );
 }
 
-export default function HeroSection({ onResearchComplete }) {
+export default function HeroSection({ onResearchComplete, analyzeTarget, onAnalyzeTargetClear }) {
   const [scrollY, setScrollY] = useState(0);
   const [analyzeHover, setAnalyzeHover] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
@@ -248,6 +248,13 @@ export default function HeroSection({ onResearchComplete }) {
     window.addEventListener('scroll', fn, { passive: true });
     return () => window.removeEventListener('scroll', fn);
   }, []);
+
+  useEffect(() => {
+    if (analyzeTarget) {
+      handleAnalyze(analyzeTarget);
+      if (onAnalyzeTargetClear) onAnalyzeTargetClear();
+    }
+  }, [analyzeTarget]);
 
   useEffect(() => {
     if (analyzePhase === 'processing' || analyzePhase === 'output') {

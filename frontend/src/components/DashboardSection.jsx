@@ -23,27 +23,26 @@ function AnimatedNumber({ value }) {
   return <span>{value}</span>;
 }
 
-export default function DashboardSection({ data }) {
-  const [inWatchlist, setInWatchlist] = useState(false);
+export default function DashboardSection({ data, watchlist, setWatchlist }) {
+  const [showNotification, setShowNotification] = useState(false);
+  const inWatchlist = data ? watchlist.some(item => item.ticker === data.ticker) : false;
 
-  useEffect(() => {
-    if (data) {
-      const wList = JSON.parse(localStorage.getItem('watchlist') || '[]');
-      setInWatchlist(wList.includes(data.ticker));
+  const handleAddWatchlist = () => {
+    if (!data) return;
+    if (inWatchlist) {
+      setShowNotification(true);
+      setTimeout(() => setShowNotification(false), 2500);
+      return;
     }
-  }, [data]);
-
-  const toggleWatchlist = () => {
-    const wList = JSON.parse(localStorage.getItem('watchlist') || '[]');
-    let newList;
-    if (wList.includes(data.ticker)) {
-      newList = wList.filter(t => t !== data.ticker);
-      setInWatchlist(false);
-    } else {
-      newList = [...wList, data.ticker];
-      setInWatchlist(true);
-    }
-    localStorage.setItem('watchlist', JSON.stringify(newList));
+    const newItem = {
+      ticker: data.ticker,
+      name: data.company,
+      price: data.price,
+      change: '+1.5%',
+      rating: data.recommendation,
+      conf: data.confidence
+    };
+    setWatchlist(prev => [...prev, newItem]);
   };
 
   if (!data) return null;
@@ -69,23 +68,30 @@ export default function DashboardSection({ data }) {
                 {data.ticker}
               </span>
             </div>
-            <button 
-              onClick={toggleWatchlist}
-              style={{
-                display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 16px',
-                background: inWatchlist ? 'rgba(245,158,11,0.15)' : 'rgba(var(--text-rgb),0.05)',
-                border: `1px solid ${inWatchlist ? 'rgba(245,158,11,0.3)' : 'rgba(var(--text-rgb),0.1)'}`,
-                borderRadius: '8px', cursor: 'pointer',
-                color: inWatchlist ? '#F59E0B' : 'rgba(var(--text-rgb),0.8)',
-                fontFamily: 'IBM Plex Sans, sans-serif', fontSize: '13px', fontWeight: 500,
-                transition: 'all 0.2s ease',
-              }}
-              onMouseEnter={(e) => { if(!inWatchlist) e.currentTarget.style.background = 'rgba(var(--text-rgb),0.1)'; }}
-              onMouseLeave={(e) => { if(!inWatchlist) e.currentTarget.style.background = 'rgba(var(--text-rgb),0.05)'; }}
-            >
-              <Star size={16} fill={inWatchlist ? '#F59E0B' : 'none'} color={inWatchlist ? '#F59E0B' : 'currentColor'} />
-              {inWatchlist ? 'In Watchlist' : 'Add to Watchlist'}
-            </button>
+            <div style={{ position: 'relative' }}>
+              <button 
+                onClick={handleAddWatchlist}
+                style={{
+                  display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 16px',
+                  background: inWatchlist ? 'rgba(245,158,11,0.15)' : 'rgba(var(--text-rgb),0.05)',
+                  border: `1px solid ${inWatchlist ? 'rgba(245,158,11,0.3)' : 'rgba(var(--text-rgb),0.1)'}`,
+                  borderRadius: '8px', cursor: 'pointer',
+                  color: inWatchlist ? '#F59E0B' : 'rgba(var(--text-rgb),0.8)',
+                  fontFamily: 'IBM Plex Sans, sans-serif', fontSize: '13px', fontWeight: 500,
+                  transition: 'all 0.2s ease',
+                }}
+                onMouseEnter={(e) => { if(!inWatchlist) e.currentTarget.style.background = 'rgba(var(--text-rgb),0.1)'; }}
+                onMouseLeave={(e) => { if(!inWatchlist) e.currentTarget.style.background = 'rgba(var(--text-rgb),0.05)'; }}
+              >
+                <Star size={16} fill={inWatchlist ? '#F59E0B' : 'none'} color={inWatchlist ? '#F59E0B' : 'currentColor'} />
+                {inWatchlist ? 'In Watchlist' : 'Add to Watchlist'}
+              </button>
+              {showNotification && (
+                <div style={{ position: 'absolute', top: '-40px', left: '50%', transform: 'translateX(-50%)', background: 'rgba(124,58,237,0.9)', color: 'white', padding: '6px 12px', borderRadius: '6px', fontSize: '12px', whiteSpace: 'nowrap', animation: 'fadeIn 0.2s ease', zIndex: 10 }}>
+                  Company already in watchlist
+                </div>
+              )}
+            </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '32px', fontFamily: 'IBM Plex Mono, monospace', fontSize: '14px', color: 'rgba(var(--text-rgb),0.6)' }}>
             <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>

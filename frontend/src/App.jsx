@@ -25,6 +25,12 @@ function BackgroundCanvas() {
 export default function App() {
   const [activeTab, setActiveTab] = useState('Research');
   const [researchData, setResearchData] = useState(null);
+  const [watchlist, setWatchlist] = useState(() => JSON.parse(localStorage.getItem('watchlist') || '[]'));
+  const [analyzeTarget, setAnalyzeTarget] = useState(null);
+
+  useEffect(() => {
+    localStorage.setItem('watchlist', JSON.stringify(watchlist));
+  }, [watchlist]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', 'dark');
@@ -40,12 +46,12 @@ export default function App() {
       <Navbar activeTab={activeTab} onNavigate={setActiveTab} />
       <main>
         <div style={{ display: activeTab === 'Research' ? 'block' : 'none' }}>
-          <HeroSection onResearchComplete={setResearchData} />
-          <DashboardSection data={researchData} />
+          <HeroSection onResearchComplete={setResearchData} analyzeTarget={analyzeTarget} onAnalyzeTargetClear={() => setAnalyzeTarget(null)} />
+          <DashboardSection data={researchData} watchlist={watchlist} setWatchlist={setWatchlist} />
           {!researchData && <HowItWorksSection />}
         </div>
-        {activeTab === 'Watchlist' && <WatchlistSection />}
-        {activeTab === 'Markets' && <MarketsSection />}
+        {activeTab === 'Watchlist' && <WatchlistSection watchlist={watchlist} researchData={researchData} setWatchlist={setWatchlist} onQuickAnalyze={(ticker) => { setAnalyzeTarget(ticker); setActiveTab('Research'); }} />}
+        {activeTab === 'Markets' && <MarketsSection researchData={researchData} />}
         {activeTab === 'How it works' && <HowItWorksSection />}
       </main>
     </>

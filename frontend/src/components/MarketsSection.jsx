@@ -1,6 +1,35 @@
+import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 
-export default function MarketsSection() {
+export default function MarketsSection({ researchData }) {
+  const container = useRef();
+
+  useEffect(() => {
+    if (container.current) {
+      container.current.innerHTML = '';
+      const script = document.createElement('script');
+      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+      script.type = 'text/javascript';
+      script.async = true;
+      script.innerHTML = JSON.stringify({
+        "autosize": true,
+        "symbol": researchData?.ticker || 'SPY',
+        "interval": "D",
+        "timezone": "Etc/UTC",
+        "theme": "dark",
+        "style": "1",
+        "locale": "en",
+        "enable_publishing": false,
+        "backgroundColor": "rgba(15, 15, 15, 1)",
+        "gridColor": "rgba(255, 255, 255, 0.06)",
+        "hide_top_toolbar": true,
+        "hide_legend": false,
+        "save_image": false,
+        "support_host": "https://www.tradingview.com"
+      });
+      container.current.appendChild(script);
+    }
+  }, [researchData]);
   return (
     <section style={{ minHeight: '100vh', padding: '140px 48px', color: 'var(--text-100)', maxWidth: '1200px', margin: '0 auto' }}>
       <h1 style={{ fontFamily: 'IBM Plex Sans, sans-serif', fontSize: '36px', fontWeight: 600, marginBottom: '48px' }}>Markets</h1>
@@ -23,9 +52,14 @@ export default function MarketsSection() {
 
       <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '24px' }}>
         <div style={{ background: 'rgba(var(--text-rgb),0.02)', border: '1px solid rgba(var(--text-rgb),0.05)', borderRadius: '16px', padding: '32px', minHeight: '400px' }}>
-          <h3 style={{ fontFamily: 'IBM Plex Sans, sans-serif', fontSize: '16px', marginBottom: '24px' }}>Market Heatmap (S&P 500)</h3>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '80%', border: '1px dashed rgba(var(--text-rgb),0.1)', borderRadius: '8px' }}>
-             <span style={{ color: 'rgba(var(--text-rgb),0.3)', fontFamily: 'IBM Plex Mono, monospace' }}>Heatmap Treemap Placeholder</span>
+          <h3 style={{ fontFamily: 'IBM Plex Sans, sans-serif', fontSize: '16px', marginBottom: '24px' }}>
+            {researchData ? `${researchData.ticker} Chart` : 'Market Overview'}
+          </h3>
+          <div 
+            className="tradingview-widget-container" 
+            ref={container} 
+            style={{ height: 'calc(100% - 48px)', width: '100%', borderRadius: '8px', overflow: 'hidden' }}
+          >
           </div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>

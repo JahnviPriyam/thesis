@@ -125,19 +125,8 @@ export default function Navbar({ activeTab, onNavigate }) {
           }} />
         </div>
 
-        {/* Actions */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <button
-            id="nav-cta"
-            className="btn-ghost"
-            style={{ flexShrink: 0, display: 'flex', alignItems: 'center', gap: '6px' }}
-          >
-            Request Access
-            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-              <path d="M2 8 L8 2 M4 2 H8 V6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-        </div>
+        {/* Actions Placeholder */}
+        <div style={{ width: '100px' }} />
       </div>
     </nav>
   );

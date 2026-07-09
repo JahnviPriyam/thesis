@@ -1,12 +1,14 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Search, Plus } from 'lucide-react';
+import { Search } from 'lucide-react';
 
-export default function WatchlistSection() {
-  const watchlist = [
-    { ticker: 'NVDA', name: 'NVIDIA Corporation', price: '$124.50', change: '+2.4%', rating: 'STRONG BUY', conf: 94 },
-    { ticker: 'AAPL', name: 'Apple Inc.', price: '$189.20', change: '-0.3%', rating: 'HOLD', conf: 68 },
-    { ticker: 'MSFT', name: 'Microsoft Corp.', price: '$415.10', change: '+1.1%', rating: 'BUY', conf: 82 },
-  ];
+export default function WatchlistSection({ watchlist = [], onQuickAnalyze }) {
+  const [search, setSearch] = useState('');
+
+  const filteredWatchlist = watchlist.filter(item => 
+    item.ticker.toLowerCase().includes(search.toLowerCase()) || 
+    item.name.toLowerCase().includes(search.toLowerCase())
+  );
 
   return (
     <section style={{ minHeight: '100vh', padding: '140px 48px', color: 'var(--text-100)', maxWidth: '1200px', margin: '0 auto' }}>
@@ -15,16 +17,24 @@ export default function WatchlistSection() {
         <div style={{ display: 'flex', gap: '16px' }}>
           <div style={{ position: 'relative' }}>
             <Search size={16} style={{ position: 'absolute', left: '12px', top: '12px', color: 'rgba(var(--text-rgb),0.4)' }} />
-            <input type="text" placeholder="Search..." style={{ background: 'rgba(var(--text-rgb),0.05)', border: '1px solid rgba(var(--text-rgb),0.1)', borderRadius: '8px', padding: '10px 16px 10px 36px', color: 'var(--text-100)', fontFamily: 'IBM Plex Sans, sans-serif' }} />
+            <input 
+              type="text" 
+              placeholder="Filter watchlist..." 
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              style={{ background: 'rgba(var(--text-rgb),0.05)', border: '1px solid rgba(var(--text-rgb),0.1)', borderRadius: '8px', padding: '10px 16px 10px 36px', color: 'var(--text-100)', fontFamily: 'IBM Plex Sans, sans-serif' }} 
+            />
           </div>
-          <button style={{ background: '#7C3AED', color: 'var(--text-100)', border: 'none', borderRadius: '8px', padding: '0 20px', display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontFamily: 'IBM Plex Sans, sans-serif' }}>
-            <Plus size={16} /> Add
-          </button>
         </div>
       </div>
 
       <div style={{ border: '1px solid rgba(var(--text-rgb),0.05)', borderRadius: '16px', overflow: 'hidden' }}>
-        {watchlist.map((item, i) => (
+        {filteredWatchlist.length === 0 && (
+          <div style={{ padding: '48px', textAlign: 'center', color: 'rgba(var(--text-rgb),0.5)', fontFamily: 'IBM Plex Sans, sans-serif' }}>
+            {watchlist.length === 0 ? 'Your watchlist is empty. Search and analyze a company to begin.' : 'No companies match your search.'}
+          </div>
+        )}
+        {filteredWatchlist.map((item, i) => (
           <motion.div 
             key={item.ticker}
             initial={{ opacity: 0, y: 10 }}
@@ -43,7 +53,9 @@ export default function WatchlistSection() {
               <span style={{ fontSize: '12px', color: 'rgba(var(--text-rgb),0.4)', fontFamily: 'IBM Plex Mono, monospace' }}>{item.conf}% Conf</span>
             </div>
             <div style={{ textAlign: 'right' }}>
-              <button style={{ background: 'transparent', border: '1px solid rgba(124,58,237,0.5)', color: '#7C3AED', padding: '6px 16px', borderRadius: '20px', cursor: 'pointer', fontFamily: 'IBM Plex Sans, sans-serif', fontSize: '12px', transition: 'all 0.2s ease' }}
+              <button 
+                onClick={() => onQuickAnalyze && onQuickAnalyze(item.ticker)}
+                style={{ background: 'transparent', border: '1px solid rgba(124,58,237,0.5)', color: '#7C3AED', padding: '6px 16px', borderRadius: '20px', cursor: 'pointer', fontFamily: 'IBM Plex Sans, sans-serif', fontSize: '12px', transition: 'all 0.2s ease' }}
                 onMouseEnter={e => e.target.style.background = 'rgba(124,58,237,0.1)'}
                 onMouseLeave={e => e.target.style.background = 'transparent'}
               >
