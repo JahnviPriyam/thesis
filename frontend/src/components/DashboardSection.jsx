@@ -30,8 +30,7 @@ export default function DashboardSection({ data, watchlist, setWatchlist }) {
   const handleAddWatchlist = () => {
     if (!data) return;
     if (inWatchlist) {
-      setShowNotification(true);
-      setTimeout(() => setShowNotification(false), 2500);
+      setWatchlist(prev => prev.filter(item => item.ticker !== data.ticker));
       return;
     }
     const newItem = {
@@ -86,11 +85,6 @@ export default function DashboardSection({ data, watchlist, setWatchlist }) {
                 <Star size={16} fill={inWatchlist ? '#F59E0B' : 'none'} color={inWatchlist ? '#F59E0B' : 'currentColor'} />
                 {inWatchlist ? 'In Watchlist' : 'Add to Watchlist'}
               </button>
-              {showNotification && (
-                <div style={{ position: 'absolute', top: '-40px', left: '50%', transform: 'translateX(-50%)', background: 'rgba(124,58,237,0.9)', color: 'white', padding: '6px 12px', borderRadius: '6px', fontSize: '12px', whiteSpace: 'nowrap', animation: 'fadeIn 0.2s ease', zIndex: 10 }}>
-                  Company already in watchlist
-                </div>
-              )}
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '32px', fontFamily: 'IBM Plex Mono, monospace', fontSize: '14px', color: 'rgba(var(--text-rgb),0.6)' }}>
@@ -200,9 +194,9 @@ export default function DashboardSection({ data, watchlist, setWatchlist }) {
               </h4>
               <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
                 {data.sources.map((src, i) => (
-                  <span key={i} style={{ display: 'flex', alignItems: 'center', gap: '6px', fontFamily: 'IBM Plex Mono, monospace', fontSize: '12px', color: 'rgba(var(--text-rgb),0.5)', padding: '6px 12px', background: 'rgba(var(--text-rgb),0.03)', borderRadius: '4px' }}>
+                  <a key={i} href={`https://www.google.com/search?q=${encodeURIComponent(data.company + ' ' + src)}`} target="_blank" rel="noreferrer" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '6px', fontFamily: 'IBM Plex Mono, monospace', fontSize: '12px', color: 'rgba(var(--text-rgb),0.5)', padding: '6px 12px', background: 'rgba(var(--text-rgb),0.03)', borderRadius: '4px', border: '1px solid transparent', transition: 'all 0.2s ease' }} onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(124,58,237,0.3)'; e.currentTarget.style.color = 'rgba(var(--text-rgb),0.8)' }} onMouseLeave={e => { e.currentTarget.style.borderColor = 'transparent'; e.currentTarget.style.color = 'rgba(var(--text-rgb),0.5)' }}>
                     <ExternalLink size={12} /> {src}
-                  </span>
+                  </a>
                 ))}
               </div>
             </div>
