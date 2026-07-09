@@ -20,14 +20,13 @@ const reportSchema = z.object({
   sources: z.array(z.string())
 });
 
-// Define the State for the LangGraph workflow
 const graphState = {
-  company: { value: null },
-  context: { value: null },
-  llmRawOutput: { value: null },
-  jsonResponse: { value: null },
-  retryCount: { value: 0 },
-  error: { value: null }
+  company: { value: (x, y) => (y !== undefined ? y : x), default: () => null },
+  context: { value: (x, y) => (y !== undefined ? y : x), default: () => null },
+  llmRawOutput: { value: (x, y) => (y !== undefined ? y : x), default: () => null },
+  jsonResponse: { value: (x, y) => (y !== undefined ? y : x), default: () => null },
+  retryCount: { value: (x, y) => (y !== undefined ? y : x), default: () => 0 },
+  error: { value: (x, y) => (y !== undefined ? y : x), default: () => null }
 };
 
 // Node 1: Research Context Builder
@@ -149,10 +148,15 @@ Evaluate revenue growth, margins, moat, valuation, and risks.
     }
 
     // Clean the raw string if it has markdown formatting
-    if (raw.includes('```json')) {
-      raw = raw.split('```json')[1].split('```')[0].trim();
-    } else if (raw.includes('```')) {
-      raw = raw.split('```')[1].split('```')[0].trim();
+    const jsonMatch = raw.match(/```(?:json)?\s*([\s\S]*?)\s*```/);
+    if (jsonMatch) {
+      raw = jsonMatch[1].trim();
+    } else {
+      const firstBrace = raw.indexOf('{');
+      const lastBrace = raw.lastIndexOf('}');
+      if (firstBrace !== -1 && lastBrace !== -1) {
+        raw = raw.substring(firstBrace, lastBrace + 1);
+      }
     }
 
     console.log('[DEBUG] LLM raw output (cleaned):', raw);
@@ -163,11 +167,15 @@ Evaluate revenue growth, margins, moat, valuation, and risks.
       console.log(`[INFO] Gemini response received (mapped successfully)`);
       return { jsonResponse: parsed, error: null };
     } catch (parseErr) {
-      console.error('[ERROR] JSON parse/map failed:', parseErr.message);
+      if (parseErr instanceof z.ZodError) {
+        console.error('[ERROR] Zod validation failed:', JSON.stringify(parseErr.errors, null, 2));
+      } else {
+        console.error('[ERROR] JSON parse/map failed:', parseErr.stack || parseErr);
+      }
       return { error: "LLM output could not be mapped to schema", retryCount: state.retryCount + 1 };
     }
   } catch (err) {
-    console.error(`[ERROR] Gemini call failed:`, err.message);
+    console.error(`[ERROR] Gemini call failed:`, err.stack || err);
     return { error: "LLM Failed: " + err.message, retryCount: state.retryCount + 1 };
   }
 };
@@ -209,7 +217,14 @@ const workflow = new StateGraph({ channels: graphState })
 const app = workflow.compile();
 
 const runPipeline = async (company) => {
-  const result = await app.invoke({ company, retryCount: 0 });
+  const result = await app.invoke({ 
+    company, 
+    retryCount: 0,
+    context: null,
+    llmRawOutput: null,
+    jsonResponse: null,
+    error: null 
+  });
   
   if (!result.jsonResponse) {
     throw new Error(result.error || "Failed to generate valid research report");

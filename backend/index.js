@@ -27,7 +27,7 @@ app.post('/api/analyze', async (req, res) => {
     console.log(`[INFO] Response returned`);
     res.json(result);
   } catch (error) {
-    console.error(`[ERROR] Pipeline failed:`, error.message);
+    console.error(`[ERROR] Pipeline failed:`, error.stack || error);
     // Return a structured error response that matches the schema just enough to not crash the UI
     res.json({
         company: company,

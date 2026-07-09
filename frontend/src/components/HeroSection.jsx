@@ -162,6 +162,9 @@ export default function HeroSection({ onResearchComplete, analyzeTarget, onAnaly
   };
 
   const handleAnalyze = async (company) => {
+    if (isAnalyzing) return;
+    setTransitionPhase('idle');
+    setHandIlluminated(false);
     setIsAnalyzing(true);
     setAnalyzePhase('input');
     setLoadingMessage('Initializing research...');
