@@ -28,22 +28,14 @@ app.post('/api/analyze', async (req, res) => {
     res.json(result);
   } catch (error) {
     console.error(`[ERROR] Pipeline failed:`, error.stack || error);
-    // Return a structured error response that matches the schema just enough to not crash the UI
-    res.json({
-        company: company,
-        ticker: "ERR",
-        sector: "N/A",
-        price: "$0.00",
-        recommendation: "PASS",
-        confidence: 0,
-        confidenceExplanation: ["⚠ Error during analysis pipeline"],
-        thesis: "An error occurred while running the AI pipeline. " + error.message,
-        positiveSignals: [],
-        negativeSignals: ["Pipeline Failure"],
-        metrics: [],
-        news: [],
-        sources: []
-    });
+    
+    // Instead of returning dummy data, return a proper 500 error 
+    // so the frontend knows the analysis failed.
+    const errorMessage = error.message.includes('503') 
+      ? 'The AI service is currently experiencing high demand. Please try again later.'
+      : 'An error occurred while running the AI pipeline.';
+      
+    res.status(500).json({ error: errorMessage, details: error.message });
   }
 });
 

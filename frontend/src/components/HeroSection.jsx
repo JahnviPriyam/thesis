@@ -139,6 +139,7 @@ export default function HeroSection({ onResearchComplete, analyzeTarget, onAnaly
   const [searchLength, setSearchLength] = useState(0);
   const [handIlluminated, setHandIlluminated] = useState(false);
   const [loadingMessage, setLoadingMessage] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
   const [isMouseIn, setIsMouseIn] = useState(false);
@@ -168,6 +169,7 @@ export default function HeroSection({ onResearchComplete, analyzeTarget, onAnaly
     setIsAnalyzing(true);
     setAnalyzePhase('input');
     setLoadingMessage('Initializing research...');
+    setErrorMessage('');
     
     // Start fake progressive loading messages
     const messages = [
@@ -237,12 +239,12 @@ export default function HeroSection({ onResearchComplete, analyzeTarget, onAnaly
 
     } catch (err) {
       clearInterval(msgInterval);
-      setLoadingMessage('Analysis failed.');
+      setLoadingMessage('');
+      setErrorMessage(err.message || 'Analysis failed.');
       setTimeout(() => {
         setIsAnalyzing(false);
         setAnalyzePhase('idle');
-        setLoadingMessage('');
-      }, 2000);
+      }, 500);
     }
   };
 
@@ -478,6 +480,21 @@ export default function HeroSection({ onResearchComplete, analyzeTarget, onAnaly
                       animation: 'fadeIn 0.5s ease',
                     }}>
                       {loadingMessage}
+                    </div>
+                  )}
+                  {errorMessage && !isAnalyzing && (
+                    <div style={{
+                      marginTop: '16px',
+                      padding: '12px 16px',
+                      background: 'rgba(239, 68, 68, 0.1)',
+                      border: '1px solid rgba(239, 68, 68, 0.3)',
+                      borderRadius: '8px',
+                      fontFamily: 'IBM Plex Sans, sans-serif', fontSize: '13px',
+                      color: '#ef4444', letterSpacing: '0.02em',
+                      animation: 'fadeIn 0.5s ease',
+                    }}>
+                      <div style={{ fontWeight: 600, marginBottom: '4px' }}>Analysis Failed</div>
+                      <div>{errorMessage}</div>
                     </div>
                   )}
                 </div>

@@ -1,90 +1,81 @@
 # THESIS - AI Investment Research Agent
 
-THESIS is a premium, AI-powered equity research platform that provides institutional-grade market analysis, transparent reasoning, and real-time intelligence. By leveraging the advanced Google Gemini AI model, THESIS synthesizes financial data, market news, and industry context into a definitive investment thesis with a clear conviction score.
+**Public Link:** [https://thesis-2bhb.vercel.app/](https://thesis-2bhb.vercel.app/)
 
-## Features
+Welcome to THESIS! I built this project to explore how generative AI can transform the dense, often overwhelming world of equity research into something clean, actionable, and visually stunning. 
 
-- **Automated Research Pipeline:** Instantly generates comprehensive investment theses for any publicly traded company.
-- **Explainable AI:** A transparent step-by-step breakdown of the AI's research process.
-- **Bullish & Bearish Signals:** Extracts concrete positive and negative signals from recent data.
-- **Cinematic UI/UX:** A highly polished, dynamic dark-mode interface featuring SVG luma-keying, floating elements, parallax effects, and smooth scroll transitions.
-- **Watchlist & Markets:** Keep track of saved analyses and view global market indices.
+## 📖 Overview
+THESIS is an AI-powered equity research platform that acts like a senior institutional analyst. You give it a company ticker, and it synthesizes financial data, market context, and potential risks into a definitive investment thesis with a clear "Buy/Hold/Pass" conviction score.
 
-## Tech Stack
+The goal wasn't just to wrap an API call in a UI, but to build a cinematic, premium experience. I wanted the interface to feel dynamic and alive, using micro-animations, glassmorphism, and a dark-mode aesthetic to make the research process feel like you're tapping into a futuristic terminal.
 
-- **Frontend:** React, Vite, Framer Motion, Lucide Icons, Custom CSS (Glassmorphism & Cyberpunk aesthetics).
-- **Backend:** Node.js, Express.
-- **AI Integration:** Google Gemini API (`gemini-2.5-flash` model for high-speed, stable analysis).
+## ⚙️ How to Run It
 
-## Getting Started
-
-### Prerequisites
-- Node.js (v18 or higher)
-- A [Google Gemini API Key](https://aistudio.google.com/)
-
-### Installation
-
-1. **Clone the repository** (or download the source):
+### Setup Steps
+1. **Clone the repository:**
    ```bash
    git clone <your-repo-url>
    cd "IIM Project"
    ```
 
-2. **Install Dependencies:**
-   Install the root dependencies, which manages both frontend and backend concurrently:
+2. **Install dependencies:**
+   (This project uses a root package.json to concurrently run both frontend and backend)
    ```bash
    npm install
    ```
 
-3. **Environment Setup:**
-   Navigate into the `backend` folder and create a `.env` file:
+3. **Environment Variables:**
+   Navigate into the `backend` folder and create a `.env` file. You will need a Google Gemini API key.
    ```bash
    cd backend
    touch .env
    ```
-   Add your Gemini API key to the `.env` file:
+   Add your key:
    ```env
-   GEMINI_API_KEY=your_api_key_here
+   GEMINI_API_KEY=your_gemini_api_key_here
    ```
 
-4. **Run the Application:**
+4. **Fire it up:**
    From the root of the project, run:
    ```bash
    npm start
    ```
-   - The backend will start on `http://localhost:3001`
-   - The frontend will start on `http://localhost:5173`
+   - Backend runs on `http://localhost:3001`
+   - Frontend runs on `http://localhost:5173`
 
----
+## 🧠 How it Works
 
-## 🚀 Live Deployment Guide (100% Free)
+The architecture is split between a React/Vite frontend and an Express/Node.js backend, communicating via REST.
 
-Because this platform uses a separate React frontend and Node.js backend, you will need to deploy them as two separate services and connect them. Here is the easiest, completely free way to do it using **Render** for the backend and **Vercel** for the frontend.
+**The Frontend:**
+I leaned heavily into `framer-motion` for the UI. When you search for a ticker, the app transitions through several visual "phases" (idle -> processing -> cinematic focus -> flash) to build anticipation while the AI does its thinking. The dashboard itself is completely componentized (Hero, Dashboard, Markets, Watchlist).
 
-### Step 1: Deploy the Backend (The AI Engine) on Render
-1. Go to [Render.com](https://render.com/) and sign in with GitHub.
-2. Click **New +** and select **Web Service**.
-3. Connect your GitHub repository.
-4. Set the exact configurations:
-   - **Root Directory:** `backend`
-   - **Build Command:** `npm install`
-   - **Start Command:** `node index.js`
-   - **Instance Type:** Free
-5. Click **Advanced** and add an **Environment Variable**:
-   - **Key:** `GEMINI_API_KEY`
-   - **Value:** `(paste your actual API key here)`
-6. Click **Create Web Service**. 
-7. Wait 3-5 minutes for it to deploy. Once it says "Live", **copy the URL they give you** (it will look something like `https://thesis-api.onrender.com`).
+**The Backend (The AI Pipeline):**
+I used `LangGraph` and `@langchain/google-genai` to construct the AI reasoning loop.
+1. **Context Building:** The app sets up the prompt context.
+2. **LLM Generation:** It queries `gemini-2.5-flash` with a strict system prompt, demanding the output be formatted as a specific JSON schema.
+3. **Validation & Mapping:** The raw output is cleaned, mapped to our expected data structure, and validated using `Zod`. If the LLM hallucinates the JSON structure, the backend attempts to gracefully map the data or catches the error to prevent front-end crashes.
 
-### Step 2: Deploy the Frontend (The UI) on Vercel
-1. Go to [Vercel.com](https://vercel.com/) and sign in with GitHub.
-2. Click **Add New Project** and select your GitHub repository.
-3. In the configuration, edit the **Root Directory** and type `frontend`.
-4. Expand the **Environment Variables** section and add:
-   - **Name:** `VITE_API_URL`
-   - **Value:** `https://thesis-6onz.onrender.com` (or your new live Render URL)
-5. Leave everything else as default and click **Deploy**.
-6. Vercel will automatically inject the API URL during the build process, and your deployed frontend will successfully communicate with your Render backend!
+## ⚖️ Key Decisions & Trade-offs
 
-## License
-MIT
+- **Model Choice:** I chose `gemini-2.5-flash`. While larger models (like GPT-4o or Gemini Pro) might offer slightly deeper reasoning, speed is critical for a web UI. `flash` is incredibly fast, allowing the user to get a report in seconds without staring at a loading spinner forever.
+- **Strict JSON Parsing vs. Streaming:** I opted for a single strict JSON response rather than streaming the text. Streaming looks cool, but because I wanted a highly structured dashboard (with specific cards for positive signals, metrics, and confidence scores), I needed the complete, structured data object to render the UI components correctly. The trade-off is the user has to wait a few seconds before seeing anything. I mitigated this with the dynamic "processing" animations in the hero section.
+- **Error Handling:** Initially, if the LLM failed to return valid JSON, the UI crashed. I implemented a fallback mechanism, but ultimately improved the error handling to gracefully display HTTP 500 errors on the frontend if the Gemini API is overloaded (which happens occasionally on the free tier).
+
+## 📊 Example Runs
+
+Here is how the agent typically responds:
+- **AAPL (Apple):** Usually returns a `BUY` or `HOLD`. It highlights strong services revenue and brand loyalty (Positive Signals) but flags dependency on iPhone sales cycles and regulatory scrutiny (Negative Signals).
+- **TSLA (Tesla):** Often returns `HOLD` or `PASS`. The thesis usually revolves around incredible engineering and energy potential, weighed heavily against intense EV competition in China and high valuation multiples.
+
+## 🛠️ What I Would Improve With More Time
+
+1. **Live Data Integration:** Currently, the LLM relies heavily on its training data. With more time, I would fully implement the `Tavily` search API or a financial data provider (like Polygon.io or AlphaVantage) in the `buildContextNode` to feed the LLM real-time stock prices and breaking news before it generates the report.
+2. **User Accounts:** A database (like Supabase or Firebase) to save user watchlists persistently across sessions, rather than relying on `localStorage`.
+3. **Streaming Fallback:** Implement a hybrid approach where the "Investment Thesis" text streams in real-time, while the structured metrics wait for the final JSON payload.
+
+## 🎁 BONUS: Building with AI
+
+As requested for the bonus points, this entire project was built alongside an AI agent (Google's internal agentic coding assistant). We pair-programmed the architecture, debugged LLM parsing errors, designed the CSS animations, and refined the LangGraph pipeline together. 
+
+I've included the conversation logs that show the iterative process of building this platform—from initial component scaffolding to debugging edge cases in the Gemini API response. It was an incredible experience that significantly accelerated the development cycle while allowing me to focus on high-level architecture and design decisions!
